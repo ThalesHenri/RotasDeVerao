@@ -1,0 +1,23 @@
+{% load money %}
+{# Card de passeio. Uso: {% include "partials/tour_card.html" with tour=tour %} #}
+<article class="card">
+  <a href="{{ tour.get_absolute_url }}" class="card__cover" style="--cover: {{ tour.cover_color }}">
+    {% if tour.image %}<img src="{{ tour.image.url }}" alt="{{ tour.name }}" loading="lazy">{% endif %}
+    <span class="card__tag">{{ tour.get_modality_display }}</span>
+  </a>
+  <div class="card__body">
+    <p class="card__meta">📍 {{ tour.city }}{% if tour.duration %} · ⏱ {{ tour.duration }}{% endif %}{% if tour.tide_dependent %} · 🌊 depende da maré{% endif %}</p>
+    <h3 class="card__title"><a href="{{ tour.get_absolute_url }}">{{ tour.name }}</a></h3>
+    <p class="card__text">{{ tour.short_description }}</p>
+    <div class="price">
+      {% if tour.price_on_request %}
+        <strong>Sob consulta</strong>
+      {% else %}
+        <small>a partir de</small> <strong>{{ tour.price_cash|brl }}</strong> <small>à vista</small>
+        {% if tour.price_installments %}<span class="price__alt">ou {{ tour.price_installments|brl }} em até {{ tour.installments }}×</span>{% endif %}
+      {% endif %}
+      {% if tour.price_note %}<span class="price__alt">{{ tour.price_note }}</span>{% endif %}
+    </div>
+    <a href="{{ tour.get_absolute_url }}" class="btn btn--ghost btn--block">Conhecer experiência</a>
+  </div>
+</article>

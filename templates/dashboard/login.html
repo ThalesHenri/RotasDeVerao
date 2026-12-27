@@ -1,0 +1,29 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#efe570">
+  <title>Entrar no painel | Rotas de Verão</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+</head>
+<body class="dashboard dashboard--login">
+  <main class="login-panel">
+    <a class="dash-brand" href="{% url 'core:dashboard_login' %}"><img class="dash-brand__mark" src="{% static 'images/rotas-de-verao-logo.svg' %}" alt=""><span>Rotas de Verão<small>Área de gerenciamento</small></span></a>
+    <h1>Que bom ter você por aqui.</h1>
+    <p>Entre para atualizar passeios, pacotes e dicas do site.</p>
+    <form method="post" class="dash-form">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="form-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+      {% for field in form %}
+        <label class="dash-field" for="{{ field.id_for_label }}">{{ field.label }}{{ field }}{% if field.errors %}<span class="field-error">{{ field.errors|join:', ' }}</span>{% endif %}</label>
+      {% endfor %}
+      <button class="dash-button dash-button--primary" type="submit">Entrar no painel</button>
+    </form>
+  </main>
+</body>
+</html>

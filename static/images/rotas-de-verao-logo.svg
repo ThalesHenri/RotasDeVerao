@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-label="Rotas de Verão">
+  <g fill="#f2ad36" stroke="#f9edc5" stroke-width="5">
+    <path d="M320 250C300 178 306 95 320 58c14 37 20 120 0 192Z"/>
+    <path d="M290 260c-50-73-73-144-48-176 31-39 94 36 78 176Z"/>
+    <path d="M350 260c50-73 73-144 48-176-31-39-94 36-78 176Z"/>
+    <path d="M266 278c-88-43-155-100-146-140 9-40 105-5 169 128Z"/>
+    <path d="M374 278c88-43 155-100 146-140-9-40-105-5-169 128Z"/>
+    <path d="M244 314c-111-11-201-48-206-91-6-43 103-47 220 79Z"/>
+    <path d="M396 314c111-11 201-48 206-91 6-43-103-47-220 79Z"/>
+  </g>
+  <g fill="#fff" stroke="#B38B56" stroke-width="3" font-family="Georgia, 'Times New Roman', serif" font-weight="700" text-anchor="middle">
+    <text x="320" y="435" font-size="112">ROTAS</text>
+    <text x="320" y="500" font-size="48">DE</text>
+    <text x="320" y="590" font-size="128">VERÃO</text>
+  </g>
+  <path d="M96 506c75 52 128 54 181 6 61-55 124-30 267 72-118-55-188-79-260-23-80 62-142 28-188-55Z" fill="none" stroke="#3A7999" stroke-width="8"/>
+</svg>

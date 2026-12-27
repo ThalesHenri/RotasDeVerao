@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+{% load static %}
+{# Home: segue a mesma ordem de seções do site original. #}
+{% block content %}
+
+{# 1. Hero #}
+<section class="hero">
+  <img class="hero__image" src="{% static 'images/HeroImg1.jpeg' %}" alt="Vista aérea da orla de João Pessoa" fetchpriority="high">
+  <div class="container hero__inner">
+    <p class="eyebrow">João Pessoa · Paraíba</p>
+    <h1 class="hero__title">{{ site.tagline }}</h1>
+    <p class="hero__lead">Piscinas naturais, falésias, ilhas que surgem na maré baixa e pôr do sol ao som do Bolero de Ravel.</p>
+    <div class="hero__actions">
+      <a href="{% url 'tours:tour_list' %}" class="btn btn--accent">Encontre seu passeio</a>
+      <a href="{{ whatsapp_link }}" class="btn btn--light" target="_blank" rel="noopener">Planejar minha viagem</a>
+    </div>
+  </div>
+</section>
+
+{# Passeios em destaque logo após a primeira seção. #}
+<section class="section">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title">Passeios em destaque</h2>
+      <a href="{% url 'tours:tour_list' %}" class="link">Ver todos os passeios →</a>
+    </div>
+    <div class="carousel">{% for tour in featured_tours %}{% include "partials/tour_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+
+{# Grade de categorias #}
+<section class="section">
+  <div class="container">
+    <h2 class="section__title">Escolha o seu jeito de viajar</h2>
+    <div class="grid grid--3">
+      {% for category in categories %}
+        <a href="{{ category.get_absolute_url }}" class="cat">
+          <span class="cat__icon">{{ category.icon }}</span>
+          <strong>{{ category.name }}</strong>
+          <small>{{ category.short_description }}</small>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# 3 e 4. Blocos de aventura e privativos #}
+<section class="section section--tight">
+  <div class="container grid grid--2">
+    <div class="split split--adventure">
+      <img class="split__image" src="{% static 'images/HeroImg3.jpeg' %}" alt="Falésias e praia no litoral da Paraíba" loading="lazy">
+      <h2>Um dia de aventura</h2>
+      <p>Buggy, quadriciclo e 4x4 pelas trilhas e praias do Litoral Sul.</p>
+      <a href="{% url 'tours:category_detail' 'aventura' %}" class="btn btn--light">Escolha sua aventura</a>
+    </div>
+    <div class="split split--slow">
+      <img class="split__image" src="{% static 'images/HeroImg4.jpeg' %}" alt="Faixa de areia entre o rio e o mar no litoral paraibano" loading="lazy">
+      <h2>Desacelere</h2>
+      <p>Experiências só para você e sua turma, com horário e roteiro flexíveis.</p>
+      <a href="{% url 'tours:private_list' %}" class="btn btn--light">Conheça os privativos</a>
+    </div>
+  </div>
+</section>
+
+{# 5. Selos de confiança #}
+<section class="section section--tight">
+  <div class="container grid grid--4">
+    {% for title, text in trust_badges %}
+      <div class="trust"><strong>{{ title }}</strong><span>{{ text }}</span></div>
+    {% endfor %}
+  </div>
+</section>
+
+{# 6. Escritório / mapa #}
+<section class="section section--alt">
+  <div class="container grid grid--2 office">
+    <div>
+      <p class="eyebrow">Nosso escritório</p>
+      <h2 class="section__title">Cabo Branco, João Pessoa</h2>
+      <p>{{ site.address }}</p>
+      <div class="hero__actions">
+        <a href="{{ site.maps_directions_url }}" class="btn btn--dark" target="_blank" rel="noopener">Como chegar</a>
+        <a href="{{ whatsapp_link }}" class="btn btn--ghost" target="_blank" rel="noopener">Falar com a gente</a>
+      </div>
+    </div>
+    {% if site.maps_embed_url %}
+      <iframe class="office__map" src="{{ site.maps_embed_url }}" loading="lazy" title="Mapa do escritório" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    {% endif %}
+  </div>
+</section>
+
+{# 7. Avaliações (carrossel horizontal) #}
+{% if reviews %}
+<section class="section">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title">Quem viajou, recomenda</h2>
+      <a href="{% url 'reviews:review_list' %}" class="link">Ver todas as avaliações →</a>
+    </div>
+    <div class="carousel">{% for review in reviews %}{% include "partials/review_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% endif %}
+
+{# 8. Combos #}
+<section class="section section--alt">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title">Combos: mais dias, melhor preço</h2>
+      <a href="{% url 'tours:combo_list' %}" class="link">Todos os combos →</a>
+    </div>
+    <div class="carousel">{% for combo in combos %}{% include "partials/combo_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+
+{# 9. Roteiro personalizado (CTA curto) #}
+<section class="section section--tight">
+  <div class="container cta">
+    <div><h2>Quer um roteiro só seu?</h2><p>Conte suas datas e o que gosta de fazer.</p></div>
+    <a href="{% url 'contact:itinerary' %}" class="btn btn--accent">Personalizar roteiro</a>
+  </div>
+  <p class="container disclaimer">Preços, horários e disponibilidade podem mudar sem aviso prévio.</p>
+</section>
+
+{# 12. Seletor de interesses #}
+<section class="section section--alt">
+  <div class="container">
+    <h2 class="section__title">O que você quer viver?</h2>
+    <div class="grid grid--3">
+      {% for label, slug, icon in interests %}
+        <a href="{% url 'tours:category_detail' slug %}" class="interest"><span>{{ icon }}</span>{{ label }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# 13. Destaque Seixas #}
+{% if seixas_tours %}
+<section class="section">
+  <div class="container grid grid--2 seixas">
+    <div>
+      <p class="eyebrow">Ponta do Seixas</p>
+      <h2 class="section__title">Piscinas naturais de água cristalina</h2>
+      <p>No extremo oriental das Américas, a maré baixa revela piscinas cheias de peixes coloridos.</p>
+    </div>
+    <div class="seixas__media">
+      <img class="seixas__image" src="{% static 'images/HeroImg2.jpeg' %}" alt="Vista aérea da faixa costeira de João Pessoa" loading="lazy">
+      <ul class="link-list">
+        {% for tour in seixas_tours %}<li><a href="{{ tour.get_absolute_url }}">{{ tour.name }} →</a></li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{# 14. Privativos #}
+<section class="section section--dark">
+  <div class="container">
+    <h2 class="section__title">Sua turma. Seu ritmo.</h2>
+    <div class="grid grid--4">{% for tour in private_tours %}{% include "partials/tour_card.html" %}{% endfor %}</div>
+    <p class="center"><a href="{% url 'tours:private_list' %}" class="btn btn--light">Ver experiências privativas</a></p>
+  </div>
+</section>
+
+{# 15. Tábua da maré #}
+<section class="section section--tight">
+  <div class="container cta cta--sea">
+    <div><h2>Os passeios seguem a maré</h2><p>Confira os melhores horários antes de escolher a data.</p></div>
+    <a href="{% url 'tides:tide_table' %}" class="btn btn--light">Consultar a tábua da maré</a>
+  </div>
+</section>
+
+{# 16. Passos do roteiro personalizado #}
+<section class="section">
+  <div class="container">
+    <h2 class="section__title">Roteiro personalizado em 3 passos</h2>
+    <ol class="steps">
+      <li><strong>Planeje</strong><span>Conte datas, grupo e interesses.</span></li>
+      <li><strong>Escolha com a gente</strong><span>Ajustamos a proposta até ficar perfeita.</span></li>
+      <li><strong>Receba tudo organizado</strong><span>Horários, transfers e contatos confirmados.</span></li>
+    </ol>
+    <p class="center"><a href="{% url 'contact:itinerary' %}" class="btn btn--accent">Montar meu roteiro</a></p>
+  </div>
+</section>
+
+{# 17. Banner final #}
+<section class="banner"><p>BORA PRA JAMPA?</p></section>
+{% endblock %}

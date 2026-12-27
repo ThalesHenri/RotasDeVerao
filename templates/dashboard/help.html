@@ -1,0 +1,41 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Ajuda do painel | Rotas de Verão{% endblock %}
+{% block content %}
+<div class="dash-page-head">
+  <div>
+    <p class="dash-eyebrow">AJUDA DO PAINEL</p>
+    <h1>Central de ajuda</h1>
+    <p>Orientações para manter passeios, pacotes e dicas atualizados.</p>
+  </div>
+  <a class="dash-button dash-button--quiet" href="{% url 'core:dashboard' %}">Voltar à visão geral</a>
+</div>
+
+<div class="dash-help-content">
+  <section class="dash-help-section" aria-labelledby="help-tours">
+    <h2 id="help-tours">Passeios e preços</h2>
+    <p>Na lista de passeios, escolha um item para editar ou cadastre uma nova experiência. Informe cidade, modalidade, resumo e preços; use “sob consulta” quando não houver preço fixo.</p>
+    <p>O campo de foto aceita uma imagem de capa. Marque o passeio como ativo para exibi-lo no site e como destaque para incluí-lo na área de passeios em destaque.</p>
+    <p><a href="{% url 'core:manage_tours' %}">Abrir passeios e preços</a> · <a href="{% url 'core:create_tour' %}">Cadastrar passeio</a></p>
+  </section>
+
+  <section class="dash-help-section" aria-labelledby="help-combos">
+    <h2 id="help-combos">Pacotes e roteiros</h2>
+    <p>Ao cadastrar ou editar um pacote, preencha os dados gerais e adicione uma linha para cada dia do roteiro. Você pode indicar o passeio relacionado a cada dia.</p>
+    <p>Pacotes ativos aparecem no site. A exclusão pede confirmação antes de remover o pacote.</p>
+    <p><a href="{% url 'core:manage_combos' %}">Abrir pacotes</a> · <a href="{% url 'core:create_combo' %}">Cadastrar pacote</a></p>
+  </section>
+
+  <section class="dash-help-section" aria-labelledby="help-posts">
+    <h2 id="help-posts">Postagens e dicas</h2>
+    <p>Escreva um título, resumo e conteúdo. Você também pode adicionar uma imagem de capa.</p>
+    <p>Postagens em rascunho ficam disponíveis apenas no painel. Ao publicar, elas passam a aparecer na área de dicas do site. A exclusão pede confirmação.</p>
+    <p><a href="{% url 'core:manage_posts' %}">Abrir postagens</a> · <a href="{% url 'core:create_post' %}">Escrever postagem</a></p>
+  </section>
+
+  <section class="dash-help-section" aria-labelledby="help-access">
+    <h2 id="help-access">Acesso e navegação</h2>
+    <p>O painel é restrito a contas da equipe. Use “Ver site” para abrir a página pública em outra aba e “Sair” para encerrar sua sessão.</p>
+    <p>Depois de salvar uma alteração, visite o site para conferir como ela aparece para os clientes.</p>
+  </section>
+</div>
+{% endblock %}

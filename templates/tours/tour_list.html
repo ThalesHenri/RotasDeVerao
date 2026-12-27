@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Passeios | {{ site.company_name }}{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><h1>Passeios</h1><p>Do Litoral Norte ao Litoral Sul, escolha sua próxima lembrança.</p></div></section>
+<section class="section">
+  <div class="container">
+    {# Filtros via GET: a view lê q, cidade e modalidade e repassa ao TourService. #}
+    <form method="get" class="filters">
+      <input type="search" name="q" value="{{ filters.query }}" placeholder="Buscar passeio...">
+      <select name="cidade">
+        <option value="">Todas as cidades</option>
+        {% for city in cities %}<option value="{{ city }}" {% if city == filters.city %}selected{% endif %}>{{ city }}</option>{% endfor %}
+      </select>
+      <select name="modalidade">
+        <option value="">Todas as modalidades</option>
+        {% for value, label in modalities %}<option value="{{ value }}" {% if value == filters.modality %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+      <button class="btn btn--dark">Filtrar</button>
+    </form>
+    <div class="chips chips--links">
+      {% for category in categories %}<a href="{{ category.get_absolute_url }}">{{ category.icon }} {{ category.name }}</a>{% endfor %}
+    </div>
+    <div class="grid grid--3">
+      {% for tour in tours %}{% include "partials/tour_card.html" %}
+      {% empty %}<p>Nenhum passeio encontrado. <a href="{% url 'tours:tour_list' %}">Limpar filtros</a></p>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

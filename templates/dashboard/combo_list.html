@@ -1,0 +1,10 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Pacotes | Painel{% endblock %}
+{% block content %}
+<div class="dash-page-head"><div><p class="dash-eyebrow">CATÁLOGO</p><h1>Pacotes</h1><p>Organize preços especiais e os passeios de cada dia.</p></div><a class="dash-button dash-button--primary" href="{% url 'core:create_combo' %}">+ Cadastrar pacote</a></div>
+<div class="dash-list">
+  {% for combo in combos %}
+    <article class="dash-list-item"><div class="dash-list-item__main"><h2>{{ combo.name }}</h2><p>{{ combo.days_count }} dias · Individual: R$ {{ combo.price_individual|floatformat:2 }}{% if combo.price_couple %} · Casal: R$ {{ combo.price_couple|floatformat:2 }}{% endif %}</p></div><span class="dash-status {% if combo.is_active %}is-active{% else %}is-inactive{% endif %}">{% if combo.is_active %}No site{% else %}Oculto{% endif %}</span><a class="dash-button dash-button--quiet" href="{% url 'core:edit_combo' combo.pk %}">Editar</a><a class="dash-button dash-button--danger-quiet" href="{% url 'core:delete_combo' combo.pk %}">Excluir</a></article>
+  {% empty %}<div class="dash-empty"><h2>Nenhum pacote cadastrado</h2><p>Cadastre pacotes para apresentar combinações de passeios.</p><a class="dash-button dash-button--primary" href="{% url 'core:create_combo' %}">Cadastrar pacote</a></div>{% endfor %}
+</div>
+{% endblock %}

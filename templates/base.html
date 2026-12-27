@@ -1,0 +1,29 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#724528">
+  <title>{% block title %}Passeios em João Pessoa e na Paraíba | {{ site.company_name }}{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Passeios, combos e experiências privativas em João Pessoa e no litoral da Paraíba.{% endblock %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  {% include "partials/header.html" %}
+
+  {% if messages %}
+    <div class="container flash">
+      {% for message in messages %}<p class="flash__item">{{ message }}</p>{% endfor %}
+    </div>
+  {% endif %}
+
+  <main>{% block content %}{% endblock %}</main>
+
+  {% include "partials/footer.html" %}
+  {% include "partials/whatsapp_float.html" %}
+  <script src="{% static 'js/main.js' %}" defer></script>
+</body>
+</html>

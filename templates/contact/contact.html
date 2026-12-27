@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Contato | {{ site.company_name }}{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><h1>Contato</h1><p>Fale com a gente: respondemos rapidinho pelo WhatsApp.</p></div></section>
+<section class="section"><div class="container grid grid--2">
+  <div class="prose">
+    <h2>Atendimento</h2>
+    <p>📱 <a href="{{ whatsapp_link }}" target="_blank" rel="noopener">{{ site.whatsapp_display }}</a><br>
+       ✉️ <a href="mailto:{{ site.email }}">{{ site.email }}</a><br>
+       📸 <a href="https://instagram.com/{{ site.instagram_handle }}" target="_blank" rel="noopener">@{{ site.instagram_handle }}</a><br>
+       📍 {{ site.address }}</p>
+  </div>
+  {# O form salva o lead no banco e redireciona para o WhatsApp com a mensagem. #}
+  <form method="post" class="form" novalidate>
+    {% csrf_token %}
+    {% for field in form %}
+      <label class="field">{{ field.label }}{{ field }}{% for e in field.errors %}<small class="field__error">{{ e }}</small>{% endfor %}</label>
+    {% endfor %}
+    <button class="btn btn--accent btn--block">Enviar e abrir WhatsApp</button>
+  </form>
+</div></section>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} | Guia da Paraíba{% endblock %}
+{% block meta_description %}{{ post.summary }}{% endblock %}
+{% block content %}
+<article>
+  <header class="page-hero page-hero--sea"><div class="container prose"><p class="eyebrow">GUIA DA PARAÍBA · {{ post.updated_at|date:"d/m/Y" }}</p><h1>{{ post.title }}</h1><p>{{ post.summary }}</p></div></header>
+  {% if post.image %}<div class="container post-detail__image"><img src="{{ post.image.url }}" alt=""></div>{% endif %}
+  <section class="section"><div class="container prose post-detail__body">{{ post.body|linebreaks }}</div></section>
+  <section class="section section--tight"><div class="container"><a class="link" href="{% url 'core:guide' %}">← Voltar para as dicas</a></div></section>
+</article>
+{% endblock %}

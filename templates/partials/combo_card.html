@@ -1,0 +1,17 @@
+{% load money %}
+<article class="card combo">
+  <div class="combo__head" style="--cover: {{ combo.cover_color }}">
+    <span class="combo__days">{{ combo.days_count }}</span>
+    <span>dia{{ combo.days_count|pluralize }}</span>
+  </div>
+  <div class="card__body">
+    <h3 class="card__title"><a href="{{ combo.get_absolute_url }}">{{ combo.name }}</a></h3>
+    <ol class="combo__list">{% for day in combo.days.all %}<li>{{ day.title }}</li>{% endfor %}</ol>
+    <div class="price">
+      {% if combo.has_discount %}<s class="price__old">{{ combo.price_old|brl }}</s>{% endif %}
+      <strong>{{ combo.price_individual|brl }}</strong> <small>individual</small>
+      {% if combo.price_couple %}<span class="price__alt">{{ combo.price_couple|brl }} o casal</span>{% endif %}
+    </div>
+    <a href="{{ combo.get_absolute_url }}" class="btn btn--ghost btn--block">Ver combo</a>
+  </div>
+</article>

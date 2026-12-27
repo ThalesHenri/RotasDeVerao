@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Experiências privativas | {{ site.company_name }}{% endblock %}
+{% block content %}
+<section class="page-hero page-hero--dark"><div class="container"><h1>Sua turma. Seu ritmo.</h1><p>Buggy, jeep, 4x4 e lancha só para o seu grupo.</p></div></section>
+<section class="section"><div class="container grid grid--3">
+  {% for tour in tours %}{% include "partials/tour_card.html" %}{% endfor %}
+</div></section>
+{% endblock %}

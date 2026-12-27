@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Combos | {{ site.company_name }}{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><h1>Combos</h1><p>Junte passeios em pacotes de vários dias e pague menos.</p></div></section>
+<section class="section"><div class="container grid grid--4">
+  {% for combo in combos %}{% include "partials/combo_card.html" %}{% endfor %}
+</div></section>
+{% endblock %}

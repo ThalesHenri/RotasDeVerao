@@ -1,0 +1,18 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Visão geral | Painel{% endblock %}
+{% block content %}
+<div class="dash-page-head"><div><p class="dash-eyebrow">ÁREA DE GERENCIAMENTO</p><h1>Olá, {{ request.user.first_name|default:request.user.username }}</h1><p>O que você gostaria de atualizar hoje?</p></div></div>
+<section class="dash-stat-grid" aria-label="Resumo do site">
+  <a class="dash-stat" href="{% url 'core:manage_tours' %}"><span>Passeios ativos</span><strong>{{ tour_count }}</strong><small>Revisar passeios e preços</small></a>
+  <a class="dash-stat" href="{% url 'core:manage_combos' %}"><span>Pacotes ativos</span><strong>{{ combo_count }}</strong><small>Editar pacotes e roteiros</small></a>
+  <a class="dash-stat" href="{% url 'core:manage_posts' %}"><span>Dicas publicadas</span><strong>{{ post_count }}</strong><small>Escrever ou revisar conteúdo</small></a>
+</section>
+<section class="dash-section">
+  <h2>Atalhos</h2>
+  <div class="dash-actions">
+    <a class="dash-action" href="{% url 'core:create_tour' %}"><span class="dash-action__icon">+</span><span><strong>Cadastrar passeio</strong><small>Inclua um passeio e informe os preços.</small></span></a>
+    <a class="dash-action" href="{% url 'core:create_combo' %}"><span class="dash-action__icon">+</span><span><strong>Cadastrar pacote</strong><small>Monte os dias e o valor do pacote.</small></span></a>
+    <a class="dash-action" href="{% url 'core:create_post' %}"><span class="dash-action__icon">+</span><span><strong>Escrever postagem</strong><small>Compartilhe uma dica com seus clientes.</small></span></a>
+  </div>
+</section>
+{% endblock %}

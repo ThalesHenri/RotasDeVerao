@@ -1,0 +1,8 @@
+<figure class="review">
+  <div class="review__stars" aria-label="{{ review.rating }} de 5 estrelas">{% for _ in review.stars %}★{% endfor %}</div>
+  <blockquote>{{ review.text }}</blockquote>
+  <figcaption>
+    <span class="review__avatar">{{ review.initials }}</span>
+    <span>{{ review.author_name }}<small>{{ review.get_source_display }}{% if review.is_sample %} · exemplo{% endif %}</small></span>
+  </figcaption>
+</figure>

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Quem somos | {{ site.company_name }}{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><h1>Quem somos</h1><p>Gente da terra mostrando a Paraíba que a gente ama.</p></div></section>
+<section class="section"><div class="container prose">
+  <p>A {{ site.company_name }} é uma agência de receptivo em João Pessoa, Organizamos passeios compartilhados, combos de vários dias e experiências privativas pelo litoral norte e sul da Paraíba.</p>
+  <p>Trabalhamos com guias e veículos credenciados, buscamos você no hotel e ajustamos os horários de acordo com a tábua da maré, para que cada passeio aconteça no melhor momento.</p>
+  <p><em>Edite este texto em <code>templates/core/about.html</code> com a história real da empresa.</em></p>
+  <a href="{{ whatsapp_link }}" class="btn btn--accent" target="_blank" rel="noopener">Falar com a gente</a>
+</div></section>
+{% endblock %}

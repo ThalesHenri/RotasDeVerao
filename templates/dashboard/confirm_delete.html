@@ -1,0 +1,6 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Confirmar exclusão | Painel{% endblock %}
+{% block content %}
+<div class="dash-page-head"><div><p class="dash-eyebrow">CONFIRMAÇÃO</p><h1>Excluir este item?</h1><p>Esta ação não pode ser desfeita.</p></div></div>
+<section class="dash-confirm"><h2>{{ object.name|default:object.title }}</h2><form method="post">{% csrf_token %}<a class="dash-button dash-button--quiet" href="javascript:history.back()">Manter item</a><button class="dash-button dash-button--delete" type="submit">Sim, excluir</button></form></section>
+{% endblock %}

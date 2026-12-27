@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Guia da Paraíba | {{ site.company_name }}{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><h1>Guia da Paraíba</h1><p>Dicas rápidas para aproveitar melhor a viagem.</p></div></section>
+<section class="section"><div class="container prose">
+  <h2>Quando ir</h2><p>O sol aparece o ano todo; entre setembro e março costuma chover menos.</p>
+  <h2>Maré é tudo</h2><p>Piscinas naturais e a Ilha de Areia Vermelha só aparecem na maré baixa. Consulte a <a href="{% url 'tides:tide_table' %}">tábua da maré</a> antes de fechar as datas.</p>
+  <h2>O que levar</h2><p>Protetor solar, chapéu, água, sapatilha para os recifes e dinheiro trocado para as barracas.</p>
+</div></section>
+{% if posts %}<section class="section section--alt"><div class="container">
+  <div class="section__head"><div><p class="eyebrow">DICAS DE VIAGEM</p><h2 class="section__title">Planeje melhor sua viagem</h2></div></div>
+  <div class="grid grid--3">
+    {% for post in posts %}<article class="card">
+      <a class="card__cover" href="{{ post.get_absolute_url }}" aria-label="Ler {{ post.title }}">{% if post.image %}<img src="{{ post.image.url }}" alt="">{% endif %}</a>
+      <div class="card__body"><p class="card__meta">{{ post.updated_at|date:"d/m/Y" }}</p><h3 class="card__title"><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3><p class="card__text">{{ post.summary }}</p><a class="link" href="{{ post.get_absolute_url }}">Ler dica</a></div>
+    </article>{% endfor %}
+  </div>
+</div></section>{% endif %}
+{% endblock %}

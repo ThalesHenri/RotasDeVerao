@@ -1,0 +1,19 @@
+{% extends "dashboard/base.html" %}
+{% block title %}{% if object %}Editar passeio{% else %}Cadastrar passeio{% endif %} | Painel{% endblock %}
+{% block content %}
+<div class="dash-page-head"><div><p class="dash-eyebrow">PASSEIOS E PREÇOS</p><h1>{% if object %}Editar passeio{% else %}Cadastrar passeio{% endif %}</h1><p>Preencha as informações que deseja mostrar aos visitantes.</p></div></div>
+<form method="post" enctype="multipart/form-data" class="dash-form dash-form--page">
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+  <section class="dash-form-section"><h2>Sobre o passeio</h2><div class="dash-form-grid">
+    {% for field in form %}{% if field.name == 'name' or field.name == 'city' or field.name == 'categories' or field.name == 'modality' or field.name == 'duration' or field.name == 'tide_dependent' or field.name == 'return_time' or field.name == 'max_people' or field.name == 'short_description' or field.name == 'description' or field.name == 'highlights' or field.name == 'includes' or field.name == 'image' %}{% include "dashboard/_form_field.html" with field=field %}{% endif %}{% endfor %}
+  </div></section>
+  <section class="dash-form-section"><h2>Preços</h2><div class="dash-form-grid">
+    {% for field in form %}{% if field.name == 'price_cash' or field.name == 'price_installments' or field.name == 'installments' or field.name == 'price_note' or field.name == 'price_on_request' %}{% include "dashboard/_form_field.html" with field=field %}{% endif %}{% endfor %}
+  </div></section>
+  <section class="dash-form-section"><h2>Exibição no site</h2><div class="dash-form-grid">
+    {% for field in form %}{% if field.name == 'is_featured' or field.name == 'is_active' %}{% include "dashboard/_form_field.html" with field=field %}{% endif %}{% endfor %}
+  </div></section>
+  <div class="dash-form-actions"><a class="dash-button dash-button--quiet" href="{% url 'core:manage_tours' %}">Cancelar</a><button class="dash-button dash-button--primary" type="submit">Salvar passeio</button></div>
+</form>
+{% endblock %}

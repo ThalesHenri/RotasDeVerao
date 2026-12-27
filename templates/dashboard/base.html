@@ -1,0 +1,36 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#efe570">
+  <title>{% block title %}Painel | Rotas de Verão{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+</head>
+<body class="dashboard">
+  <header class="dash-header">
+    <a class="dash-brand" href="{% url 'core:dashboard' %}"><img class="dash-brand__mark" src="{% static 'images/rotas-de-verao-logo.svg' %}" alt=""><span>Rotas de Verão<small>Painel de gerenciamento</small></span></a>
+    <div class="dash-header__actions">
+      <a class="dash-link" href="{% url 'core:home' %}" target="_blank" rel="noopener">Ver site</a>
+      <a class="dash-help-button" href="{% url 'core:dashboard_help' %}" aria-label="Ajuda do painel" title="Ajuda do painel">?</a>
+      <form method="post" action="{% url 'core:dashboard_logout' %}">{% csrf_token %}<button class="dash-link" type="submit">Sair</button></form>
+    </div>
+  </header>
+  <div class="dash-shell">
+    <nav class="dash-nav" aria-label="Menu do painel">
+      <a href="{% url 'core:dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}is-current{% endif %}">Visão geral</a>
+      <a href="{% url 'core:manage_tours' %}" class="{% if 'tour' in request.resolver_match.url_name %}is-current{% endif %}">Passeios e preços</a>
+      <a href="{% url 'core:manage_combos' %}" class="{% if 'combo' in request.resolver_match.url_name %}is-current{% endif %}">Pacotes</a>
+      <a href="{% url 'core:manage_posts' %}" class="{% if 'post' in request.resolver_match.url_name %}is-current{% endif %}">Postagens</a>
+    </nav>
+    <main class="dash-main">
+      {% if messages %}<div class="dash-messages" role="status">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</body>
+</html>

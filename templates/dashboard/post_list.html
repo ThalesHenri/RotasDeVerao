@@ -1,0 +1,10 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Postagens | Painel{% endblock %}
+{% block content %}
+<div class="dash-page-head"><div><p class="dash-eyebrow">CONTEÚDO DO SITE</p><h1>Postagens</h1><p>Escreva dicas para seus clientes e escolha quando publicar.</p></div><a class="dash-button dash-button--primary" href="{% url 'core:create_post' %}">+ Escrever postagem</a></div>
+<div class="dash-list">
+  {% for post in posts %}
+    <article class="dash-list-item"><div class="dash-list-item__main"><h2>{{ post.title }}</h2><p>Atualizada em {{ post.updated_at|date:"d/m/Y" }}</p></div><span class="dash-status {% if post.status == 'published' %}is-active{% else %}is-inactive{% endif %}">{% if post.status == 'published' %}Publicada{% else %}Rascunho{% endif %}</span><a class="dash-button dash-button--quiet" href="{% url 'core:edit_post' post.pk %}">Editar</a><a class="dash-button dash-button--danger-quiet" href="{% url 'core:delete_post' post.pk %}">Excluir</a></article>
+  {% empty %}<div class="dash-empty"><h2>Nenhuma postagem por enquanto</h2><p>Escreva uma dica para ajudar seus clientes a planejar a viagem.</p><a class="dash-button dash-button--primary" href="{% url 'core:create_post' %}">Escrever postagem</a></div>{% endfor %}
+</div>
+{% endblock %}

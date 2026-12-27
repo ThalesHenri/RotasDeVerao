@@ -1,0 +1,41 @@
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Ambientes e pacotes Python
+.venv/
+venv/
+env/
+ENV/
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Django: banco local, uploads e arquivos coletados
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+
+# Segredos locais (mantém o modelo de configuração versionado)
+.env
+.env.*
+!.env.example
+
+# Testes e ferramentas de análise
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.pyre/
+.ruff_cache/
+
+# Editor e sistema operacional
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db

@@ -1,0 +1,33 @@
+{% load static %}<footer class="footer">
+  <div class="container footer__grid">
+    <div>
+      <a href="{% url 'core:home' %}" class="logo logo--light"><img class="logo__mark" src="{% static 'images/rotas-de-verao-logo.svg' %}" alt="rotasdeverao"><span class="logo__text">{{ site.company_name }}</span></a>
+      <p class="footer__muted">Passeios em João Pessoa e em toda a Paraíba.</p>
+      {% if site.cadastur %}<span class="badge">✔ Cadastur</span>{% endif %}
+    </div>
+    <div>
+      <h4>Navegue</h4>
+      <a href="{% url 'tours:tour_list' %}">Passeios</a>
+      <a href="{% url 'tours:combo_list' %}">Combos</a>
+      <a href="{% url 'tours:private_list' %}">Privativos</a>
+      <a href="{% url 'tides:tide_table' %}">Tábua da Maré</a>
+      <a href="{% url 'reviews:review_list' %}">Avaliações</a>
+      <a href="{% url 'core:guide' %}">Guia da Paraíba</a>
+    </div>
+    <div>
+      <h4>Contato</h4>
+      <a href="{{ whatsapp_link }}" target="_blank" rel="noopener">WhatsApp {{ site.whatsapp_display }}</a>
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <a href="https://instagram.com/{{ site.instagram_handle }}" target="_blank" rel="noopener">@{{ site.instagram_handle }}</a>
+      <p class="footer__muted">{{ site.address }}</p>
+    </div>
+    <div>
+      <h4>Pagamento</h4>
+      <ul class="chips">{% for method in site.payment_methods_list %}<li>{{ method }}</li>{% endfor %}</ul>
+    </div>
+  </div>
+  <div class="container footer__bottom">
+    <span>© {% now "Y" %} {{ site.company_name }} {% if site.cnpj %}· CNPJ {{ site.cnpj }}{% endif %}</span>
+    <span><a href="{% url 'core:privacy' %}">Privacidade</a> · <a href="{% url 'core:terms' %}">Termos de uso</a></span>
+  </div>
+</footer>

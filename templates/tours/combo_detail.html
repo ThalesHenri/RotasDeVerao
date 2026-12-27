@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load money %}
+{% block title %}{{ combo.name }} | {{ site.company_name }}{% endblock %}
+{% block content %}
+<section class="detail-hero" style="--cover: {{ combo.cover_color }}">
+  <div class="container detail-hero__inner">
+    <a href="{% url 'tours:combo_list' %}" class="link link--light">← Combos</a>
+    <h1>{{ combo.name }}</h1>
+    <p>{{ combo.days_count }} dia{{ combo.days_count|pluralize }} de passeio</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container detail">
+    <div>
+      {% if combo.description %}<div class="prose">{{ combo.description|linebreaks }}</div>{% endif %}
+      <h2 class="section__title">Roteiro</h2>
+      <ol class="timeline">
+        {% for day in combo.days.all %}
+          <li><span>Dia {{ day.day_number }}</span>
+            {% if day.tour %}<a href="{{ day.tour.get_absolute_url }}">{{ day.title }}</a>{% else %}{{ day.title }}{% endif %}
+          </li>
+        {% endfor %}
+      </ol>
+    </div>
+    <aside class="booking">
+      <div class="price price--big">
+        {% if combo.has_discount %}<s class="price__old">{{ combo.price_old|brl }}</s>{% endif %}
+        <strong>{{ combo.price_individual|brl }}</strong> <small>individual</small>
+        {% if combo.price_couple %}<span class="price__alt">{{ combo.price_couple|brl }} o casal</span>{% endif %}
+      </div>
+      <a href="{{ booking_link }}" class="btn btn--accent btn--block" target="_blank" rel="noopener">Quero este combo</a>
+      <p class="disclaimer">Valores sujeitos a alteração.</p>
+    </aside>
+  </div>
+</section>
+{% if other_combos %}
+<section class="section section--alt"><div class="container">
+  <h2 class="section__title">Outros combos</h2>
+  <div class="grid grid--3">{% for combo in other_combos %}{% include "partials/combo_card.html" %}{% endfor %}</div>
+</div></section>
+{% endif %}
+{% endblock %}

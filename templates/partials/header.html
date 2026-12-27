@@ -1,0 +1,20 @@
+{% load static %}{# Cabeçalho fixo com menu igual ao do site original; vira "hambúrguer" no mobile. #}
+<header class="header" data-header>
+  <div class="container header__inner">
+    <a href="{% url 'core:home' %}" class="logo" aria-label="{{ site.company_name }} — início">
+      <img class="logo__mark" src="{% static 'images/rotas-de-verao-logo.svg' %}" alt="rotasdeverao">
+      <span class="logo__text">{{ site.company_name }}</span>
+    </a>
+    <button class="header__toggle" aria-label="Abrir menu" aria-expanded="false" data-menu-toggle>☰</button>
+    <nav class="nav" data-menu>
+      <a href="{% url 'tours:tour_list' %}">Passeios</a>
+      <a href="{% url 'tours:combo_list' %}">Combos</a>
+      <a href="{% url 'tours:private_list' %}">Privativos</a>
+      <a href="{% url 'tides:tide_table' %}">Tábua da Maré</a>
+      <a href="{% url 'core:about' %}">Quem somos</a>
+      <a href="{% url 'contact:contact' %}">Contato</a>
+      <a href="{% url 'core:dashboard' %}">Painel</a>
+      <a href="{{ whatsapp_link }}" target="_blank" rel="noopener" class="btn btn--accent btn--sm">Planejar minha viagem</a>
+    </nav>
+  </div>
+</header>

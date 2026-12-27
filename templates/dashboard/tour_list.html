@@ -1,0 +1,10 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Passeios e preços | Painel{% endblock %}
+{% block content %}
+<div class="dash-page-head"><div><p class="dash-eyebrow">CATÁLOGO</p><h1>Passeios e preços</h1><p>Atualize os valores e as informações que aparecem no site.</p></div><a class="dash-button dash-button--primary" href="{% url 'core:create_tour' %}">+ Cadastrar passeio</a></div>
+<div class="dash-list">
+  {% for tour in tours %}
+    <article class="dash-list-item"><div class="dash-list-item__main"><h2>{{ tour.name }}</h2><p>{{ tour.city }} · {% if tour.price_on_request %}Preço sob consulta{% elif tour.price_cash %}À vista: R$ {{ tour.price_cash|floatformat:2 }}{% else %}Preço não informado{% endif %}</p></div><span class="dash-status {% if tour.is_active %}is-active{% else %}is-inactive{% endif %}">{% if tour.is_active %}No site{% else %}Oculto{% endif %}</span><a class="dash-button dash-button--quiet" href="{% url 'core:edit_tour' tour.pk %}">Editar</a></article>
+  {% empty %}<div class="dash-empty"><h2>Nenhum passeio cadastrado</h2><p>Cadastre o primeiro passeio para começar.</p><a class="dash-button dash-button--primary" href="{% url 'core:create_tour' %}">Cadastrar passeio</a></div>{% endfor %}
+</div>
+{% endblock %}

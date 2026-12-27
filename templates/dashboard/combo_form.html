@@ -1,0 +1,41 @@
+{% extends "dashboard/base.html" %}
+{% block title %}{% if object %}Editar pacote{% else %}Cadastrar pacote{% endif %} | Painel{% endblock %}
+{% block content %}
+<div class="dash-page-head"><div><p class="dash-eyebrow">PACOTES</p><h1>{% if object %}Editar pacote{% else %}Cadastrar pacote{% endif %}</h1><p>Defina o preço e monte o roteiro dia a dia.</p></div></div>
+<form method="post" class="dash-form dash-form--page">
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+  <section class="dash-form-section"><h2>Informações do pacote</h2><div class="dash-form-grid">{% for field in form %}{% include "dashboard/_form_field.html" with field=field %}{% endfor %}</div></section>
+  <section class="dash-form-section"><div class="dash-section-heading"><div><h2>Roteiro</h2><p>Adicione os passeios incluídos em cada dia. É possível deixar o passeio relacionado em branco.</p></div><button class="dash-button dash-button--quiet" type="button" id="add-combo-day">+ Adicionar dia</button></div>
+    {{ day_formset.management_form }}
+    {% if day_formset.non_form_errors %}<div class="form-errors">{{ day_formset.non_form_errors }}</div>{% endif %}
+    <div id="combo-days" class="combo-days">
+      {% for day_form in day_formset %}<div class="combo-day-row">
+        {% for hidden in day_form.hidden_fields %}{{ hidden }}{% endfor %}
+        {% for field in day_form.visible_fields %}{% include "dashboard/_form_field.html" with field=field %}{% endfor %}
+        {% if day_form.instance.pk %}<label class="dash-delete-check">{{ day_form.DELETE }} Remover este dia</label>{% endif %}
+        {% for error in day_form.non_field_errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+      </div>{% endfor %}
+    </div>
+    <template id="empty-combo-day"><div class="combo-day-row">
+      {% for hidden in day_formset.empty_form.hidden_fields %}{{ hidden }}{% endfor %}
+      {% for field in day_formset.empty_form.visible_fields %}{% include "dashboard/_form_field.html" with field=field %}{% endfor %}
+    </div></template>
+  </section>
+  <div class="dash-form-actions"><a class="dash-button dash-button--quiet" href="{% url 'core:manage_combos' %}">Cancelar</a><button class="dash-button dash-button--primary" type="submit">Salvar pacote</button></div>
+</form>
+<script>
+  const addDayButton = document.querySelector("#add-combo-day");
+  addDayButton.addEventListener("click", () => {
+    const totalForms = document.querySelector("#id_days-TOTAL_FORMS");
+    const row = document.querySelector("#empty-combo-day").content.cloneNode(true);
+    row.querySelectorAll("[name], [id], label[for]").forEach((element) => {
+      ["name", "id", "for"].forEach((attribute) => {
+        if (element.hasAttribute(attribute)) element.setAttribute(attribute, element.getAttribute(attribute).replaceAll("__prefix__", totalForms.value));
+      });
+    });
+    document.querySelector("#combo-days").append(row);
+    totalForms.value = Number(totalForms.value) + 1;
+  });
+</script>
+{% endblock %}

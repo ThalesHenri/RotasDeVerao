@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ category.name }} | {{ site.company_name }}{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><h1>{{ category.icon }} {{ category.name }}</h1><p>{{ category.short_description }}</p></div></section>
+<section class="section"><div class="container">
+  <div class="grid grid--3">
+    {% for tour in tours %}{% include "partials/tour_card.html" %}
+    {% empty %}
+      <div class="cta"><div><h2>Vamos montar juntos?</h2><p>Ainda não há passeios publicados nesta categoria.</p></div>
+      <a href="{% url 'contact:itinerary' %}" class="btn btn--accent">Personalizar roteiro</a></div>
+    {% endfor %}
+  </div>
+</div></section>
+{% endblock %}

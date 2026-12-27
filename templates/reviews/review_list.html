@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Avaliações | {{ site.company_name }}{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container">
+  <h1>Avaliações</h1>
+  {% if summary.total %}<p class="rating-summary"><strong>{{ summary.average }}</strong> ★ · {{ summary.total }} avaliaç{{ summary.total|pluralize:"ão,ões" }}</p>{% endif %}
+  {% if site.google_reviews_url %}<a href="{{ site.google_reviews_url }}" class="btn btn--light" target="_blank" rel="noopener">Fazer uma avaliação no Google</a>{% endif %}
+</div></section>
+<section class="section"><div class="container grid grid--3">
+  {% for review in reviews %}{% include "partials/review_card.html" %}{% empty %}<p>Nenhuma avaliação publicada ainda.</p>{% endfor %}
+</div></section>
+{% endblock %}

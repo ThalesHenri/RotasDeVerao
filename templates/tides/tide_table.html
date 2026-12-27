@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Tábua da maré | {{ site.company_name }}{% endblock %}
+{% block content %}
+<section class="page-hero page-hero--sea"><div class="container">
+  <h1>Tábua da maré</h1>
+  <p>Piscinas naturais e Areia Vermelha aparecem na maré baixa. Marés até 0,4 m são as melhores.</p>
+</div></section>
+<section class="section"><div class="container">
+  {% if days %}
+    <div class="tides">
+      {% for day, entries in days.items %}
+        <div class="tide-day">
+          <h3>{{ day|date:"D, d/m" }}</h3>
+          <ul>
+            {% for e in entries %}
+              <li class="{% if e.is_good_for_pools %}is-good{% endif %}">
+                <span>{{ e.time|time:"H:i" }}</span><span>{{ e.height_m }} m</span>
+                <small>{% if e.kind == 'low' %}baixa{% else %}alta{% endif %}{% if e.is_good_for_pools %} · ótima p/ piscinas{% endif %}</small>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>Ainda não há registros cadastrados para os próximos dias.</p>
+  {% endif %}
+  <p class="disclaimer">Fonte oficial: <a href="{{ official_source_url }}" target="_blank" rel="noopener">Marinha do Brasil — Tábuas de Maré (Porto de Cabedelo)</a>.</p>
+</div></section>
+{% endblock %}
