@@ -15,10 +15,10 @@ class SiteSettings(TimeStampedModel):
     whatsapp_number = models.CharField(
         "WhatsApp (só dígitos, com DDI)",
         max_length=20,
-        default="5583900000000",
+        default="5583996465297",
         help_text="Ex.: 5583999999999 — usado para montar os links wa.me. PREENCHA com o número real.",
     )
-    whatsapp_display = models.CharField("WhatsApp (exibição)", max_length=30, default="(83) 9 0000-0000")
+    whatsapp_display = models.CharField("WhatsApp (exibição)", max_length=30, default="(83) 99646-5297")
     whatsapp_default_message = models.CharField(
         "mensagem padrão do WhatsApp",
         max_length=255,

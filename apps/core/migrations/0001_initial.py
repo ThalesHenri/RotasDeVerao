@@ -49,7 +49,7 @@ class Migration(migrations.Migration):
                 (
                     "whatsapp_number",
                     models.CharField(
-                        default="5583900000000",
+                        default="5583996465297",
                         help_text="Ex.: 5583999999999 — usado para montar os links wa.me. PREENCHA com o número real.",
                         max_length=20,
                         verbose_name="WhatsApp (só dígitos, com DDI)",
@@ -58,7 +58,7 @@ class Migration(migrations.Migration):
                 (
                     "whatsapp_display",
                     models.CharField(
-                        default="(83) 9 0000-0000",
+                        default="(83) 99646-5297",
                         max_length=30,
                         verbose_name="WhatsApp (exibição)",
                     ),
