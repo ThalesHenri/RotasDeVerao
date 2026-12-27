@@ -8,6 +8,7 @@ urlpatterns = [
     path("painel/entrar/", views.DashboardLoginView.as_view(), name="dashboard_login"),
     path("painel/sair/", views.DashboardLogoutView.as_view(), name="dashboard_logout"),
     path("painel/ajuda/", views.DashboardHelpView.as_view(), name="dashboard_help"),
+    path("painel/configuracoes/whatsapp/", views.WhatsAppSettingsView.as_view(), name="dashboard_whatsapp"),
     path("painel/", views.DashboardHomeView.as_view(), name="dashboard"),
     path("painel/passeios/", views.TourListView.as_view(), name="manage_tours"),
     path("painel/passeios/novo/", views.TourCreateView.as_view(), name="create_tour"),

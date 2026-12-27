@@ -17,6 +17,7 @@ from .dashboard_views import (
 	TourCreateView,
 	TourListView,
 	TourUpdateView,
+	WhatsAppSettingsView,
 )
 
 __all__ = [
@@ -24,4 +25,5 @@ __all__ = [
 	"DashboardHomeView", "DashboardHelpView", "DashboardLoginView", "DashboardLogoutView", "TourListView", "TourCreateView",
 	"TourUpdateView", "ComboListView", "ComboCreateView", "ComboUpdateView", "ComboDeleteView",
 	"PostListView", "PostCreateView", "PostUpdateView", "PostDeleteView",
+	"WhatsAppSettingsView",
 ]

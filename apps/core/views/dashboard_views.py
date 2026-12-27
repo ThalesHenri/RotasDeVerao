@@ -7,8 +7,8 @@ from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, TemplateView, UpdateView
 
-from apps.core.forms import ComboDayFormSet, ComboManagementForm, PostForm, TourManagementForm
-from apps.core.models import Post
+from apps.core.forms import ComboDayFormSet, ComboManagementForm, PostForm, TourManagementForm, WhatsAppSettingsForm
+from apps.core.models import Post, SiteSettings
 from apps.tours.models import Combo, Tour
 
 
@@ -54,6 +54,20 @@ class DashboardHomeView(StaffRequiredMixin, TemplateView):
 
 class DashboardHelpView(StaffRequiredMixin, TemplateView):
     template_name = "dashboard/help.html"
+
+
+class WhatsAppSettingsView(StaffRequiredMixin, UpdateView):
+    model = SiteSettings
+    form_class = WhatsAppSettingsForm
+    template_name = "dashboard/whatsapp_settings_form.html"
+    success_url = reverse_lazy("core:dashboard_whatsapp")
+
+    def get_object(self, queryset=None):
+        return SiteSettings.objects.get_or_create(pk=1)[0]
+
+    def form_valid(self, form):
+        messages.success(self.request, "Configurações do WhatsApp salvas com sucesso.")
+        return super().form_valid(form)
 
 
 class TourListView(StaffRequiredMixin, ListView):

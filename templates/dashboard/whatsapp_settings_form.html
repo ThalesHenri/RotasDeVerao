@@ -1,0 +1,21 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Configurações do WhatsApp | Painel{% endblock %}
+{% block content %}
+<div class="dash-page-head">
+  <div>
+    <p class="dash-eyebrow">CONFIGURAÇÕES DO SITE</p>
+    <h1>WhatsApp</h1>
+    <p>Altere o número e a mensagem enviada nos links de contato.</p>
+  </div>
+</div>
+
+<form method="post" class="dash-form dash-form--page">
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+  {% for field in form %}{% include "dashboard/_form_field.html" with field=field %}{% endfor %}
+  <div class="dash-form-actions">
+    <a class="dash-button dash-button--quiet" href="{% url 'core:dashboard' %}">Cancelar</a>
+    <button class="dash-button dash-button--primary" type="submit">Salvar WhatsApp</button>
+  </div>
+</form>
+{% endblock %}

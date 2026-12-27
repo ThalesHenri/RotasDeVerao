@@ -1,10 +1,12 @@
 from decimal import Decimal
+from urllib.parse import quote
 
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
 
-from apps.core.models import Post
+from apps.core.models import Post, SiteSettings
+from apps.core.services import WhatsAppService
 from apps.tours.models import Combo, ComboDay, Tour
 
 
@@ -41,6 +43,30 @@ class DashboardTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Passeios e preços")
         self.assertContains(response, reverse("core:manage_posts"))
+
+    def test_staff_can_update_whatsapp_default_message(self):
+        settings_url = reverse("core:dashboard_whatsapp")
+
+        response = self.client.get(settings_url)
+        self.assertRedirects(response, f"{reverse('core:dashboard_login')}?next={settings_url}")
+
+        self.client.force_login(self.customer)
+        self.assertEqual(self.client.get(settings_url).status_code, 403)
+
+        self.client.force_login(self.staff)
+        response = self.client.get(settings_url)
+        self.assertEqual(response.status_code, 200)
+
+        response = self.client.post(settings_url, {
+            "whatsapp_number": "5583996465297",
+            "whatsapp_display": "(83) 99646-5297",
+            "whatsapp_default_message": "Olá! Quero reservar um passeio pela Paraíba.",
+        })
+        self.assertRedirects(response, settings_url)
+
+        settings = SiteSettings.objects.get(pk=1)
+        self.assertEqual(settings.whatsapp_default_message, "Olá! Quero reservar um passeio pela Paraíba.")
+        self.assertIn(quote(settings.whatsapp_default_message), WhatsAppService().build_link())
 
     def test_staff_can_create_tour_with_price(self):
         self.client.force_login(self.staff)
