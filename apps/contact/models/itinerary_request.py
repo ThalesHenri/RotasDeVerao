@@ -3,6 +3,8 @@ Entidade ItineraryRequest: pedido de roteiro personalizado
 (/passeios/roteiro-personalizado/). Guarda o que o cliente quer para a
 equipe montar a proposta.
 """
+from typing import Optional
+
 from django.db import models
 
 from apps.core.models import TimeStampedModel
@@ -36,7 +38,7 @@ class ItineraryRequest(TimeStampedModel):
         return f"{self.name} ({self.get_status_display()})"
 
     @property
-    def nights(self) -> int | None:
+    def nights(self) -> Optional[int]:
         if self.arrival_date and self.departure_date:
             return (self.departure_date - self.arrival_date).days
         return None

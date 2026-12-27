@@ -1,4 +1,6 @@
 """Regras de negócio do roteiro personalizado."""
+from typing import Optional
+
 from apps.contact.models import ItineraryRequest
 from apps.contact.repositories import ItineraryRequestRepository
 from apps.core.services import WhatsAppService
@@ -12,7 +14,7 @@ class ItineraryRequestService:
         ("Receba tudo organizado", "Horários, pontos de encontro e transfers confirmados."),
     ]
 
-    def __init__(self, repository: ItineraryRequestRepository | None = None, whatsapp: WhatsAppService | None = None):
+    def __init__(self, repository: Optional[ItineraryRequestRepository] = None, whatsapp: Optional[WhatsAppService] = None):
         self.repository = repository or ItineraryRequestRepository()
         self.whatsapp = whatsapp or WhatsAppService()
 

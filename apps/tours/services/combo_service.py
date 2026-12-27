@@ -1,4 +1,6 @@
 """Regras de negócio de combos."""
+from typing import Optional
+
 from django.http import Http404
 
 from apps.core.services import WhatsAppService
@@ -7,7 +9,7 @@ from apps.tours.repositories import ComboRepository
 
 
 class ComboService:
-    def __init__(self, repository: ComboRepository | None = None, whatsapp: WhatsAppService | None = None):
+    def __init__(self, repository: Optional[ComboRepository] = None, whatsapp: Optional[WhatsAppService] = None):
         self.repository = repository or ComboRepository()
         self.whatsapp = whatsapp or WhatsAppService()
 

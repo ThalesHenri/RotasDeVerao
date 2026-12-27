@@ -2,6 +2,8 @@
 Regras de negócio de passeios: filtros do catálogo, destaques, relacionados
 e montagem do link de reserva pelo WhatsApp.
 """
+from typing import Optional
+
 from django.http import Http404
 
 from apps.core.services import WhatsAppService
@@ -10,7 +12,7 @@ from apps.tours.repositories import TourRepository
 
 
 class TourService:
-    def __init__(self, repository: TourRepository | None = None, whatsapp: WhatsAppService | None = None):
+    def __init__(self, repository: Optional[TourRepository] = None, whatsapp: Optional[WhatsAppService] = None):
         self.repository = repository or TourRepository()
         self.whatsapp = whatsapp or WhatsAppService()
 

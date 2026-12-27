@@ -1,4 +1,6 @@
 """Regras de negócio de categorias."""
+from typing import Optional
+
 from django.http import Http404
 
 from apps.tours.models import Category
@@ -6,7 +8,7 @@ from apps.tours.repositories import CategoryRepository
 
 
 class CategoryService:
-    def __init__(self, repository: CategoryRepository | None = None):
+    def __init__(self, repository: Optional[CategoryRepository] = None):
         self.repository = repository or CategoryRepository()
 
     def list_active(self):

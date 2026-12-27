@@ -1,9 +1,11 @@
 """Regras de negócio das avaliações."""
+from typing import Optional
+
 from apps.reviews.repositories import ReviewRepository
 
 
 class ReviewService:
-    def __init__(self, repository: ReviewRepository | None = None):
+    def __init__(self, repository: Optional[ReviewRepository] = None):
         self.repository = repository or ReviewRepository()
 
     def list_published(self):
