@@ -13,9 +13,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # --------------------------------------------------------------------------
 # Segurança
 # --------------------------------------------------------------------------
-SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "dev-only-insecure-key-troque-em-producao")
-DEBUG = os.getenv("DJANGO_DEBUG", "1") == "1"
-ALLOWED_HOSTS = [h.strip() for h in os.getenv("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",") if h.strip()]
+SECRET_KEY = "rt!0dlc*phnqe=t)p$$7)ivf!+9voa#qbm!2^6qoqtart+zv_m"
+DEBUG = True
+ALLOWED_HOSTS = ["rotasdeverao.com.br", "www.rotasdeverao.com.br", "localhost"]
 
 # --------------------------------------------------------------------------
 # Aplicações
