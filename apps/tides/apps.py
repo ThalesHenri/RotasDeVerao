@@ -11,7 +11,8 @@ class TidesConfig(AppConfig):
     verbose_name = "Tábua da maré"
 
     def ready(self):
-        if "test" in sys.argv:
+        admin_commands = ("test", "migrate", "makemigrations", "shell", "collectstatic", "check")
+        if any(command in sys.argv for command in admin_commands):
             return
 
         import os
@@ -24,7 +25,10 @@ class TidesConfig(AppConfig):
             from apps.tides.services import TideEntryService
 
             while True:
-                TideEntryService().sync_now()
+                try:
+                    TideEntryService().sync_now(force=True)
+                except Exception:
+                    pass
                 time.sleep(24 * 60 * 60)
 
         thread = threading.Thread(target=worker, name="tabua-mare-sync", daemon=True)

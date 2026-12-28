@@ -7,7 +7,7 @@ from django.core.cache import cache
 from django.utils import timezone
 
 from apps.core.services.tabuaMare_service import TabuaMareService
-from apps.tides.models import TideEntry
+from apps.tides.models import TideEntry, TideSyncState
 
 from apps.tides.repositories import TideEntryRepository
 
@@ -20,30 +20,55 @@ class TideEntryService:
         self.repository = repository or TideEntryRepository()
 
     def get_sync_status(self) -> dict:
-        status = cache.get("tabua-mare-status", "synced" if TideEntry.objects.exists() else "loading")
-        progress = cache.get("tabua-mare-progress", {"processed": 0, "total": self.DEFAULT_DAYS, "percent": 0})
-        return {"status": status, **progress}
+        state, _ = TideSyncState.objects.get_or_create(pk=1)
+        if not TideEntry.objects.exists() and state.status != "loading":
+            state.status = "loading"
+            state.processed = 0
+            state.percent = 0
+            state.save(update_fields=["status", "processed", "percent", "updated_at"])
+        return {
+            "status": state.status,
+            "processed": state.processed,
+            "total": state.total,
+            "percent": state.percent,
+        }
 
-    def sync_now(self, start: Optional[date] = None, days: int = DEFAULT_DAYS) -> int:
+    def sync_now(self, start: Optional[date] = None, days: int = DEFAULT_DAYS, force: bool = False) -> int:
         """Executa a sincronização em segundo plano sem bloquear uma página."""
         start = start or timezone.localdate()
-        cache.set("tabua-mare-status", "loading", timeout=23 * 60 * 60)
-        cache.set("tabua-mare-progress", {"processed": 0, "total": days, "percent": 0}, timeout=23 * 60 * 60)
+        state, _ = TideSyncState.objects.get_or_create(pk=1)
+        if not force and state.status == "loading":
+            try:
+                stale_limit = timezone.now() - timedelta(minutes=30)
+                if state.updated_at > stale_limit:
+                    return 0
+            except Exception:
+                pass
+
+        state.status = "loading"
+        state.processed = 0
+        state.total = days
+        state.percent = 0
+        state.save(update_fields=["status", "processed", "total", "percent", "updated_at"])
         records = 0
         api = TabuaMareService()
 
         for offset in range(days):
             target_date = start + timedelta(days=offset)
             payload = api.get_tabua_mare(target_date)
-            records += self._save_payload(payload, target_date)
+            try:
+                records += self._save_payload(payload, target_date)
+            except Exception:
+                state.status = "error"
+                state.save(update_fields=["status", "updated_at"])
+                return 0
             processed = offset + 1
-            cache.set("tabua-mare-progress", {
-                "processed": processed,
-                "total": days,
-                "percent": int(processed * 100 / days),
-            }, timeout=23 * 60 * 60)
+            state.processed = processed
+            state.percent = int(processed * 100 / days)
+            state.save(update_fields=["processed", "percent", "updated_at"])
 
-        cache.set("tabua-mare-status", "synced" if records else "error", timeout=23 * 60 * 60)
+        state.status = "synced" if records else "error"
+        state.save(update_fields=["status", "updated_at"])
         if records:
             cache.set(f"tabua-mare-synced:{start.isoformat()}", True, timeout=23 * 60 * 60)
         return records

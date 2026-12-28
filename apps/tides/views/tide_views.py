@@ -1,3 +1,5 @@
+import threading
+
 from django.http import JsonResponse
 from django.views.generic import TemplateView
 
@@ -21,4 +23,10 @@ class TideTableView(TemplateView):
 class TideStatusView(TemplateView):
     def get(self, request, *args, **kwargs):
         service = TideEntryService()
+        sync = service.get_sync_status()
+
+        if sync["status"] in ("loading", "error"):
+            thread = threading.Thread(target=service.sync_now, name="tabua-mare-status-sync", daemon=True)
+            thread.start()
+
         return JsonResponse(service.get_sync_status())
