@@ -19,13 +19,16 @@ class TideEntryService:
     def __init__(self, repository: Optional[TideEntryRepository] = None):
         self.repository = repository or TideEntryRepository()
 
-    def get_sync_status(self) -> str:
-        return cache.get("tabua-mare-status", "synced" if TideEntry.objects.exists() else "loading")
+    def get_sync_status(self) -> dict:
+        status = cache.get("tabua-mare-status", "synced" if TideEntry.objects.exists() else "loading")
+        progress = cache.get("tabua-mare-progress", {"processed": 0, "total": self.DEFAULT_DAYS, "percent": 0})
+        return {"status": status, **progress}
 
     def sync_now(self, start: Optional[date] = None, days: int = DEFAULT_DAYS) -> int:
         """Executa a sincronização em segundo plano sem bloquear uma página."""
         start = start or timezone.localdate()
         cache.set("tabua-mare-status", "loading", timeout=23 * 60 * 60)
+        cache.set("tabua-mare-progress", {"processed": 0, "total": days, "percent": 0}, timeout=23 * 60 * 60)
         records = 0
         api = TabuaMareService()
 
@@ -33,6 +36,12 @@ class TideEntryService:
             target_date = start + timedelta(days=offset)
             payload = api.get_tabua_mare(target_date)
             records += self._save_payload(payload, target_date)
+            processed = offset + 1
+            cache.set("tabua-mare-progress", {
+                "processed": processed,
+                "total": days,
+                "percent": int(processed * 100 / days),
+            }, timeout=23 * 60 * 60)
 
         cache.set("tabua-mare-status", "synced" if records else "error", timeout=23 * 60 * 60)
         if records:

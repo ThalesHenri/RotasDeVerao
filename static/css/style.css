@@ -266,7 +266,11 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--sea); borde
 .rating-summary { font-size: 1.3rem; }
 .tide-loader { min-height: 92px; margin-bottom: 1.2rem; display: flex; align-items: center; justify-content: center; gap: .8rem; border: 1px solid #e1e5df; border-radius: 8px; background: var(--white); color: var(--ink-soft); box-shadow: var(--shadow); }
 .tide-loader[hidden] { display: none; }
-.tide-loader__spinner { width: 28px; height: 28px; border: 3px solid #dbe3df; border-top-color: var(--sea); border-radius: 50%; animation: tide-spin .8s linear infinite; }
+.tide-loader__spinner { width: 28px; height: 28px; flex: 0 0 28px; border: 3px solid #dbe3df; border-top-color: var(--sea); border-radius: 50%; animation: tide-spin .8s linear infinite; }
+.tide-loader__content { width: min(420px, 70vw); display: grid; gap: .45rem; }
+.tide-loader__bar { height: 8px; overflow: hidden; border-radius: 999px; background: #dfe7e3; }
+.tide-loader__bar span { display: block; height: 100%; border-radius: 999px; background: var(--sea); transition: width .25s ease; }
+.tide-loader__content small { color: var(--ink-soft); }
 @keyframes tide-spin { to { transform: rotate(360deg); } }
 
 /* ---------- Footer e WhatsApp flutuante ---------- */

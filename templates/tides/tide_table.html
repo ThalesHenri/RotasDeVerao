@@ -8,7 +8,13 @@
 <section class="section"><div class="container">
   <div class="tide-loader" data-tide-loader{% if tide_sync_status == 'synced' %} hidden{% endif %} role="status" aria-live="polite">
     <span class="tide-loader__spinner" aria-hidden="true"></span>
-    <span data-tide-loader-text>{% if tide_sync_status == 'error' %}Não foi possível atualizar agora. Tentaremos novamente.{% else %}Atualizando a tábua da maré...{% endif %}</span>
+    <div class="tide-loader__content">
+      <span data-tide-loader-text>{% if tide_sync_status == 'error' %}Não foi possível atualizar agora. Tentaremos novamente.{% else %}Atualizando a tábua da maré...{% endif %}</span>
+      <div class="tide-loader__bar" role="progressbar" aria-label="Progresso da atualização" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ tide_sync_progress.percent }}" data-tide-progress>
+        <span data-tide-progress-fill style="width: {{ tide_sync_progress.percent }}%"></span>
+      </div>
+      <small data-tide-progress-label>{{ tide_sync_progress.processed }} de {{ tide_sync_progress.total }} dias</small>
+    </div>
   </div>
   {% if days %}
     <div class="tides">

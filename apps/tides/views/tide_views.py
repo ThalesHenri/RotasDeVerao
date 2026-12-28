@@ -12,11 +12,13 @@ class TideTableView(TemplateView):
         service = TideEntryService()
         context["days"] = service.get_upcoming_by_day()
         context["official_source_url"] = service.OFFICIAL_SOURCE_URL
-        context["tide_sync_status"] = service.get_sync_status()
+        sync = service.get_sync_status()
+        context["tide_sync_status"] = sync["status"]
+        context["tide_sync_progress"] = sync
         return context
 
 
 class TideStatusView(TemplateView):
     def get(self, request, *args, **kwargs):
         service = TideEntryService()
-        return JsonResponse({"status": service.get_sync_status()})
+        return JsonResponse(service.get_sync_status())

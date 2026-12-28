@@ -148,6 +148,13 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!response.ok) throw new Error("Status unavailable");
         const data = await response.json();
 
+        const progress = tideLoader.querySelector("[data-tide-progress]");
+        const progressFill = tideLoader.querySelector("[data-tide-progress-fill]");
+        const progressLabel = tideLoader.querySelector("[data-tide-progress-label]");
+        if (progress) progress.setAttribute("aria-valuenow", String(data.percent || 0));
+        if (progressFill) progressFill.style.width = `${data.percent || 0}%`;
+        if (progressLabel) progressLabel.textContent = `${data.processed || 0} de ${data.total || 14} dias · ${data.percent || 0}%`;
+
         if (data.status === "synced") {
           tideLoader.hidden = true;
           window.location.reload();
