@@ -1,3 +1,3 @@
-from .tide_views import TideTableView
+from .tide_views import TideStatusView, TideTableView
 
-__all__ = ["TideTableView"]
+__all__ = ["TideTableView", "TideStatusView"]

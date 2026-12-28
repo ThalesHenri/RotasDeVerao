@@ -6,6 +6,10 @@
   <p>Piscinas naturais e Areia Vermelha aparecem na maré baixa. Marés até 0,4 m são as melhores.</p>
 </div></section>
 <section class="section"><div class="container">
+  <div class="tide-loader" data-tide-loader{% if tide_sync_status == 'synced' %} hidden{% endif %} role="status" aria-live="polite">
+    <span class="tide-loader__spinner" aria-hidden="true"></span>
+    <span data-tide-loader-text>{% if tide_sync_status == 'error' %}Não foi possível atualizar agora. Tentaremos novamente.{% else %}Atualizando a tábua da maré...{% endif %}</span>
+  </div>
   {% if days %}
     <div class="tides">
       {% for day, entries in days.items %}

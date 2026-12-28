@@ -264,6 +264,10 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--sea); borde
 .tide-day li small { grid-column: 1 / -1; color: var(--ink-soft); }
 .tide-day li.is-good { background: color-mix(in srgb, var(--primary) 45%, white); }
 .rating-summary { font-size: 1.3rem; }
+.tide-loader { min-height: 92px; margin-bottom: 1.2rem; display: flex; align-items: center; justify-content: center; gap: .8rem; border: 1px solid #e1e5df; border-radius: 8px; background: var(--white); color: var(--ink-soft); box-shadow: var(--shadow); }
+.tide-loader[hidden] { display: none; }
+.tide-loader__spinner { width: 28px; height: 28px; border: 3px solid #dbe3df; border-top-color: var(--sea); border-radius: 50%; animation: tide-spin .8s linear infinite; }
+@keyframes tide-spin { to { transform: rotate(360deg); } }
 
 /* ---------- Footer e WhatsApp flutuante ---------- */
 .footer { background: #724528; color: #F9EDC5; padding: 4rem 0 1.5rem; }

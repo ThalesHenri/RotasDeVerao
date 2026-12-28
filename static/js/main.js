@@ -136,6 +136,39 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  const tideLoader = document.querySelector("[data-tide-loader]");
+  if (tideLoader) {
+    const loaderText = tideLoader.querySelector("[data-tide-loader-text]");
+    let checks = 0;
+
+    const checkTideStatus = async () => {
+      checks += 1;
+      try {
+        const response = await fetch("status/", { headers: { "Accept": "application/json" } });
+        if (!response.ok) throw new Error("Status unavailable");
+        const data = await response.json();
+
+        if (data.status === "synced") {
+          tideLoader.hidden = true;
+          window.location.reload();
+          return;
+        }
+
+        if (data.status === "error") {
+          tideLoader.hidden = false;
+          if (loaderText) loaderText.textContent = "Não foi possível atualizar agora. Tentaremos novamente.";
+        }
+
+        if (checks < 30) window.setTimeout(checkTideStatus, 2000);
+        else tideLoader.hidden = false;
+      } catch (_) {
+        if (checks < 30) window.setTimeout(checkTideStatus, 2000);
+      }
+    };
+
+    if (!tideLoader.hidden) checkTideStatus();
+  }
+
   if ("IntersectionObserver" in window) {
     const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => {
