@@ -14,7 +14,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Segurança
 # --------------------------------------------------------------------------
 SECRET_KEY = "rt!0dlc*phnqe=t)p$$7)ivf!+9voa#qbm!2^6qoqtart+zv_m"
-DEBUG = True
+DEBUG = False
 ALLOWED_HOSTS = ["rotasdeverao.com.br", "www.rotasdeverao.com.br", "localhost"]
 
 # --------------------------------------------------------------------------
