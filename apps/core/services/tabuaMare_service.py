@@ -1,4 +1,5 @@
 import datetime
+from typing import Optional
 
 import requests
 
@@ -12,7 +13,7 @@ class TabuaMareService:
         now = datetime.datetime.now()
         return now.strftime("%H:%M")
         
-    def get_tabua_mare(self, target_date: datetime.date | None = None) -> dict:
+    def get_tabua_mare(self, target_date: Optional[datetime.date] = None) -> dict:
         """
         Obtém a tábua da maré para uma data e local específicos.
         :return: Dicionário com os dados da tábua da maré.
