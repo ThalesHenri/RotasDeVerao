@@ -133,6 +133,33 @@
 </section>
 {% endif %}
 
+{# Feed de novidades #}
+{% if feed_posts %}
+<section class="section section--feed">
+  <div class="container">
+    <div class="section__head">
+      <div><p class="eyebrow">Atualidades da Paraíba</p><h2 class="section__title">Feed</h2></div>
+      <a href="{% url 'core:guide' %}" class="link">Ver todas as postagens →</a>
+    </div>
+    <div class="feed-grid">
+      {% for post in feed_posts %}
+      <article class="feed-card{% if forloop.first %} feed-card--featured{% endif %}">
+        <a class="feed-card__media" href="{{ post.get_absolute_url }}" aria-label="Ler {{ post.title }}">
+          {% if post.image %}<img src="{{ post.image.url }}" alt="{{ post.title }}" loading="lazy">{% else %}<span>{{ post.title|slice:":1" }}</span>{% endif %}
+        </a>
+        <div class="feed-card__body">
+          <p class="feed-card__meta">{{ post.updated_at|date:"d/m/Y" }}</p>
+          <h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+          <p>{{ post.summary }}</p>
+          <a class="link" href="{{ post.get_absolute_url }}">Ler postagem →</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
 {# 8. Combos #}
 <section class="section section--alt">
   <div class="container">

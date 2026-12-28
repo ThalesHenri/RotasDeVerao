@@ -6,7 +6,7 @@ view chamar cinco services, este service orquestra tudo e devolve um dicionário
 pronto para o template.
 """
 from apps.reviews.services import ReviewService
-from apps.core.models import Partner
+from apps.core.models import Partner, Post
 from apps.tours.services import CategoryService, ComboService, TourService
 
 
@@ -50,6 +50,7 @@ class HomeService:
             "combos": self.combo_service.list_active(),
             "reviews": self.review_service.list_published()[:9],
             "partners": Partner.objects.filter(is_active=True),
+            "feed_posts": Post.objects.filter(status=Post.Status.PUBLISHED)[:4],
             "interests": self.INTERESTS,
             "trust_badges": self.get_trust_badges(site.cadastur),
         }

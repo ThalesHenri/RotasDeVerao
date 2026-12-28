@@ -264,7 +264,11 @@ class DashboardTests(TestCase):
 
         self.assertRedirects(response, reverse("core:manage_posts"))
         post = Post.objects.get(slug="dica-de-viagem")
-        self.assertContains(self.client.get(reverse("core:guide")), post.title)
+        guide_response = self.client.get(reverse("core:guide"))
+        home_response = self.client.get(reverse("core:home"))
+        self.assertContains(guide_response, post.title)
+        self.assertContains(home_response, "<h2 class=\"section__title\">Feed</h2>", html=True)
+        self.assertContains(home_response, post.title)
         self.assertContains(self.client.get(post.get_absolute_url()), post.body)
 
         post.status = Post.Status.DRAFT
