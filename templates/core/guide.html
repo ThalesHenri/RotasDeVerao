@@ -7,8 +7,20 @@
   <h2>Maré é tudo</h2><p>Piscinas naturais e a Ilha de Areia Vermelha só aparecem na maré baixa. Consulte a <a href="{% url 'tides:tide_table' %}">tábua da maré</a> antes de fechar as datas.</p>
   <h2>O que levar</h2><p>Protetor solar, chapéu, água, sapatilha para os recifes e dinheiro trocado para as barracas.</p>
 </div></section>
-{% if posts %}<section class="section section--alt"><div class="container">
-  <div class="section__head"><div><p class="eyebrow">DICAS DE VIAGEM</p><h2 class="section__title">Planeje melhor sua viagem</h2></div></div>
+{% if featured_post %}<section class="section section--alt post-featured-section"><div class="container">
+  <article class="post-featured">
+    {% if featured_post.image %}<a class="post-featured__media" href="{{ featured_post.get_absolute_url }}" aria-label="Ler {{ featured_post.title }}"><img src="{{ featured_post.image.url }}" alt="{{ featured_post.title }}" loading="eager"></a>{% endif %}
+    <div class="post-featured__content">
+      <p class="eyebrow">Destaque da semana</p>
+      <p class="post-featured__meta">{{ featured_post.updated_at|date:"d/m/Y" }}</p>
+      <h2>{{ featured_post.title }}</h2>
+      <p>{{ featured_post.summary }}</p>
+      <a class="btn btn--accent" href="{{ featured_post.get_absolute_url }}">Ler publicação</a>
+    </div>
+  </article>
+</div></section>{% endif %}
+{% if posts %}<section class="section"><div class="container">
+  <div class="section__head"><div><p class="eyebrow">DICAS DE VIAGEM</p><h2 class="section__title">Mais para planejar sua viagem</h2></div></div>
   <div class="grid grid--3">
     {% for post in posts %}<article class="card">
       <a class="card__cover" href="{{ post.get_absolute_url }}" aria-label="Ler {{ post.title }}">{% if post.image %}<img src="{{ post.image.url }}" alt="">{% endif %}</a>

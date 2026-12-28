@@ -15,7 +15,9 @@ class TravelGuideView(TemplateView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context["posts"] = Post.objects.filter(status=Post.Status.PUBLISHED)
+        posts = Post.objects.filter(status=Post.Status.PUBLISHED)
+        context["featured_post"] = posts.first()
+        context["posts"] = posts[1:] if posts.exists() else posts
         return context
 
 
