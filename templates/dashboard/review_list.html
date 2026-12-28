@@ -1,0 +1,20 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Avaliações | Painel{% endblock %}
+{% block content %}
+<div class="dash-page-head"><div><p class="dash-eyebrow">CONTEÚDO DO SITE</p><h1>Avaliações</h1><p>Revise os depoimentos, notas e quais avaliações aparecem no site.</p></div></div>
+<div class="dash-list">
+  {% for review in reviews %}
+    <article class="dash-list-item">
+      <div class="dash-list-item__main">
+        <h2>{{ review.author_name }}</h2>
+        <p>{{ review.rating }} de 5 · {{ review.get_source_display }}{% if review.reviewed_at %} · {{ review.reviewed_at|date:"d/m/Y" }}{% endif %}{% if review.is_sample %} · Exemplo{% endif %}</p>
+        <p>{{ review.text|truncatewords:24 }}</p>
+      </div>
+      <span class="dash-status {% if review.is_published %}is-active{% else %}is-inactive{% endif %}">{% if review.is_published %}Publicada{% else %}Oculta{% endif %}</span>
+      <a class="dash-button dash-button--quiet" href="{% url 'core:edit_review' review.pk %}">Editar</a>
+    </article>
+  {% empty %}
+    <div class="dash-empty"><h2>Nenhuma avaliação cadastrada</h2><p>As avaliações disponíveis aparecerão aqui para edição.</p></div>
+  {% endfor %}
+</div>
+{% endblock %}

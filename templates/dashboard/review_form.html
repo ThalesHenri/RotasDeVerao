@@ -1,0 +1,11 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Editar avaliação | Painel{% endblock %}
+{% block content %}
+<div class="dash-page-head"><div><p class="dash-eyebrow">CONTEÚDO DO SITE</p><h1>Editar avaliação</h1><p>Atualize o depoimento e defina se ele será exibido no site.</p></div></div>
+<form method="post" class="dash-form dash-form--page">
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+  {% for field in form %}{% include "dashboard/_form_field.html" with field=field %}{% endfor %}
+  <div class="dash-form-actions"><a class="dash-button dash-button--quiet" href="{% url 'core:manage_reviews' %}">Cancelar</a><button class="dash-button dash-button--primary" type="submit">Salvar avaliação</button></div>
+</form>
+{% endblock %}

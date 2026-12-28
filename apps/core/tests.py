@@ -7,6 +7,7 @@ from django.urls import reverse
 
 from apps.core.models import Post, SiteSettings
 from apps.core.services import WhatsAppService
+from apps.reviews.models import Review
 from apps.tours.models import Combo, ComboDay, Tour
 
 
@@ -105,6 +106,42 @@ class DashboardTests(TestCase):
         combo = Combo.objects.get(slug="fim-de-semana")
         self.assertEqual(combo.price_individual, Decimal("500.00"))
         self.assertTrue(ComboDay.objects.filter(combo=combo, day_number=1, title="Litoral sul").exists())
+
+    def test_staff_can_update_review_and_non_staff_cannot_access_review_dashboard(self):
+        review = Review.objects.create(
+            author_name="Ana Lima",
+            rating=3,
+            text="Experiência boa.",
+            source=Review.Source.GOOGLE,
+        )
+        list_url = reverse("core:manage_reviews")
+        edit_url = reverse("core:edit_review", args=[review.pk])
+
+        self.client.force_login(self.customer)
+        self.assertEqual(self.client.get(list_url).status_code, 403)
+        self.assertEqual(self.client.get(edit_url).status_code, 403)
+
+        self.client.force_login(self.staff)
+        response = self.client.get(list_url)
+        self.assertContains(response, "Ana Lima")
+        self.assertContains(response, edit_url)
+        self.assertEqual(self.client.get(edit_url).status_code, 200)
+
+        response = self.client.post(edit_url, {
+            "author_name": "Ana L.",
+            "rating": "5",
+            "text": "Atendimento excelente e passeio inesquecível.",
+            "source": Review.Source.INSTAGRAM,
+            "reviewed_at": "2026-12-20",
+            "is_published": "on",
+        })
+
+        self.assertRedirects(response, list_url)
+        review.refresh_from_db()
+        self.assertEqual(review.author_name, "Ana L.")
+        self.assertEqual(review.rating, 5)
+        self.assertEqual(review.source, Review.Source.INSTAGRAM)
+        self.assertTrue(review.is_published)
 
     def test_published_post_is_public_but_draft_is_not(self):
         self.client.force_login(self.staff)

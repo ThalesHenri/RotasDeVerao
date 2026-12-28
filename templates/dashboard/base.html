@@ -13,7 +13,7 @@
 </head>
 <body class="dashboard">
   <header class="dash-header">
-    <a class="dash-brand" href="{% url 'core:dashboard' %}"><img class="dash-brand__mark" src="{% static 'images/rotas-de-verao-logo.svg' %}" alt=""><span>Rotas de Verão<small>Painel de gerenciamento</small></span></a>
+    <a class="dash-brand" href="{% url 'core:dashboard' %}"><img class="dash-brand__mark" src="{% static 'images/LogoNovo.PNG' %}" alt="Rotas de Verão"><span><small>Painel de gerenciamento</small></span></a>
     <div class="dash-header__actions">
       <a class="dash-link" href="{% url 'core:home' %}" target="_blank" rel="noopener">Ver site</a>
       <a class="dash-help-button" href="{% url 'core:dashboard_help' %}" aria-label="Ajuda do painel" title="Ajuda do painel">?</a>
@@ -26,6 +26,7 @@
       <a href="{% url 'core:manage_tours' %}" class="{% if 'tour' in request.resolver_match.url_name %}is-current{% endif %}">Passeios e preços</a>
       <a href="{% url 'core:manage_combos' %}" class="{% if 'combo' in request.resolver_match.url_name %}is-current{% endif %}">Pacotes</a>
       <a href="{% url 'core:manage_posts' %}" class="{% if 'post' in request.resolver_match.url_name %}is-current{% endif %}">Postagens</a>
+      <a href="{% url 'core:manage_reviews' %}" class="{% if 'review' in request.resolver_match.url_name %}is-current{% endif %}">Avaliações</a>
       <a href="{% url 'core:dashboard_whatsapp' %}" class="{% if request.resolver_match.url_name == 'dashboard_whatsapp' %}is-current{% endif %}">Configurações</a>
     </nav>
     <main class="dash-main">

@@ -2,7 +2,7 @@
 .dash-header { min-height: 76px; padding: .8rem max(4%, calc((100% - 1320px) / 2)); display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; background: #fff; border-bottom: 1px solid var(--dash-line); }
 .dash-brand { display: flex; align-items: center; gap: .75rem; text-decoration: none; font: 700 1rem var(--font-display); color: var(--ink); }
 .dash-brand small { display: block; margin-top: .12rem; font: 500 .78rem var(--font-body); color: var(--dash-muted); }
-.dash-brand__mark { flex: 0 0 72px; width: 72px; aspect-ratio: 1; object-fit: contain; }
+.dash-brand__mark { flex: 0 0 86px; width: 86px; height: 72px; object-fit: contain; }
 .dash-header__actions { display: flex; align-items: center; gap: 1.25rem; }
 .dash-header__actions form { margin: 0; }
 .dash-link { padding: .45rem .2rem; border: 0; background: none; color: var(--secondary); font: 600 .9rem var(--font-body); text-decoration: none; cursor: pointer; }

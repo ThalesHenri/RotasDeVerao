@@ -31,4 +31,19 @@ document.addEventListener("DOMContentLoaded", () => {
       track.scrollLeft = startScroll - (e.pageX - startX);
     });
   });
+
+  if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -32px 0px" });
+
+    document.querySelectorAll("main > section").forEach((section) => {
+      section.classList.add("scroll-reveal");
+      revealObserver.observe(section);
+    });
+  }
 });

@@ -7,8 +7,16 @@ from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, TemplateView, UpdateView
 
-from apps.core.forms import ComboDayFormSet, ComboManagementForm, PostForm, TourManagementForm, WhatsAppSettingsForm
+from apps.core.forms import (
+    ComboDayFormSet,
+    ComboManagementForm,
+    PostForm,
+    ReviewManagementForm,
+    TourManagementForm,
+    WhatsAppSettingsForm,
+)
 from apps.core.models import Post, SiteSettings
+from apps.reviews.models import Review
 from apps.tours.models import Combo, Tour
 
 
@@ -174,6 +182,23 @@ class PostCreateView(StaffRequiredMixin, PostFormMixin, CreateView):
 
 class PostUpdateView(StaffRequiredMixin, PostFormMixin, UpdateView):
     pass
+
+
+class ReviewListView(StaffRequiredMixin, ListView):
+    model = Review
+    template_name = "dashboard/review_list.html"
+    context_object_name = "reviews"
+
+
+class ReviewUpdateView(StaffRequiredMixin, UpdateView):
+    model = Review
+    form_class = ReviewManagementForm
+    template_name = "dashboard/review_form.html"
+    success_url = reverse_lazy("core:manage_reviews")
+
+    def form_valid(self, form):
+        messages.success(self.request, "Avaliação atualizada com sucesso.")
+        return super().form_valid(form)
 
 
 class PostDeleteView(StaffRequiredMixin, DeleteView):
