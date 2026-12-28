@@ -78,7 +78,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const slides = track?.querySelectorAll(".tour-gallery__slide");
     if (!track || !controls || !slides) return;
     controls.hidden = slides.length < 2;
-    if (slides.length < 2) return;
 
     controls.addEventListener("click", (event) => {
       const direction = event.target.closest("[data-gallery-next]") ? 1
@@ -90,6 +89,43 @@ document.addEventListener("DOMContentLoaded", () => {
         left: target,
         behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
       });
+    });
+
+    const lightbox = gallery.querySelector("[data-gallery-lightbox]");
+    const lightboxImage = lightbox?.querySelector("[data-lightbox-image]");
+    const lightboxCaption = lightbox?.querySelector("[data-lightbox-caption]");
+    const lightboxCounter = lightbox?.querySelector("[data-lightbox-counter]");
+    const openButtons = [...gallery.querySelectorAll("[data-gallery-open]")];
+    let lightboxIndex = 0;
+
+    const showLightbox = (index) => {
+      if (!lightbox || !lightboxImage || !openButtons.length) return;
+      lightboxIndex = (index + openButtons.length) % openButtons.length;
+      const sourceButton = openButtons[lightboxIndex];
+      const sourceImage = sourceButton.querySelector("img");
+      lightboxImage.src = sourceImage?.src || "";
+      lightboxImage.alt = sourceImage?.alt || "Foto do passeio";
+      if (lightboxCaption) lightboxCaption.textContent = sourceImage?.alt || "";
+      if (lightboxCounter) lightboxCounter.textContent = `${lightboxIndex + 1} / ${openButtons.length}`;
+    };
+
+    openButtons.forEach((button, index) => {
+      button.addEventListener("click", () => {
+        if (!lightbox) return;
+        showLightbox(index);
+        if (typeof lightbox.showModal === "function") lightbox.showModal();
+      });
+    });
+
+    lightbox?.querySelector("[data-lightbox-close]")?.addEventListener("click", () => lightbox.close());
+    lightbox?.querySelector("[data-lightbox-prev]")?.addEventListener("click", () => showLightbox(lightboxIndex - 1));
+    lightbox?.querySelector("[data-lightbox-next]")?.addEventListener("click", () => showLightbox(lightboxIndex + 1));
+    lightbox?.addEventListener("click", (event) => {
+      if (event.target === lightbox) lightbox.close();
+    });
+    lightbox?.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") showLightbox(lightboxIndex - 1);
+      if (event.key === "ArrowRight") showLightbox(lightboxIndex + 1);
     });
 
     track.addEventListener("keydown", (event) => {

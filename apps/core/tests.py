@@ -155,7 +155,11 @@ class DashboardTests(TestCase):
             tour = Tour.objects.get(slug="passeio-com-galeria")
             photo = TourPhoto.objects.get(tour=tour)
             self.assertEqual(photo.caption, "Piscinas naturais")
-            self.assertContains(self.client.get(tour.get_absolute_url()), "Piscinas naturais")
+            detail_response = self.client.get(tour.get_absolute_url())
+            self.assertContains(detail_response, "Piscinas naturais")
+            self.assertContains(detail_response, 'data-gallery-open')
+            self.assertContains(detail_response, 'data-gallery-lightbox')
+            self.assertContains(detail_response, 'data-lightbox-next')
 
     def test_staff_can_register_partner_and_public_home_shows_active_partner(self):
         self.client.force_login(self.staff)

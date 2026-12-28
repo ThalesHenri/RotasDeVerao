@@ -17,8 +17,8 @@
   <div class="container">
     <div class="tour-gallery" data-tour-gallery>
       <div class="tour-gallery__track" data-gallery-track tabindex="0" aria-label="Fotos de {{ tour.name }}">
-        {% if tour.image %}<figure class="tour-gallery__slide"><img src="{{ tour.image.url }}" alt="{{ tour.name }}" fetchpriority="high"></figure>{% endif %}
-        {% for photo in photos %}<figure class="tour-gallery__slide"><img src="{{ photo.image.url }}" alt="{% if photo.caption %}{{ photo.caption }}{% else %}{{ tour.name }}{% endif %}" loading="lazy">{% if photo.caption %}<figcaption>{{ photo.caption }}</figcaption>{% endif %}</figure>{% endfor %}
+        {% if tour.image %}<figure class="tour-gallery__slide"><button type="button" class="tour-gallery__open" data-gallery-open aria-label="Ampliar foto de {{ tour.name }}"><img src="{{ tour.image.url }}" alt="{{ tour.name }}" fetchpriority="high"></button></figure>{% endif %}
+        {% for photo in photos %}<figure class="tour-gallery__slide"><button type="button" class="tour-gallery__open" data-gallery-open aria-label="Ampliar foto{% if photo.caption %}: {{ photo.caption }}{% endif %}"><img src="{{ photo.image.url }}" alt="{% if photo.caption %}{{ photo.caption }}{% else %}{{ tour.name }}{% endif %}" loading="lazy"></button>{% if photo.caption %}<figcaption>{{ photo.caption }}</figcaption>{% endif %}</figure>{% endfor %}
       </div>
       <div class="tour-gallery__controls" data-gallery-controls>
         <button type="button" data-gallery-prev aria-label="Foto anterior">←</button>
@@ -27,6 +27,18 @@
     </div>
   </div>
 </section>
+<dialog class="gallery-lightbox" data-gallery-lightbox aria-label="Visualizador de fotos">
+  <div class="gallery-lightbox__bar">
+    <span data-lightbox-counter></span>
+    <button type="button" data-lightbox-close aria-label="Fechar visualizador">×</button>
+  </div>
+  <button type="button" class="gallery-lightbox__nav gallery-lightbox__nav--prev" data-lightbox-prev aria-label="Foto anterior">←</button>
+  <figure class="gallery-lightbox__figure">
+    <img data-lightbox-image src="" alt="">
+    <figcaption data-lightbox-caption></figcaption>
+  </figure>
+  <button type="button" class="gallery-lightbox__nav gallery-lightbox__nav--next" data-lightbox-next aria-label="Próxima foto">→</button>
+</dialog>
 {% endif %}
 {% endwith %}
 
