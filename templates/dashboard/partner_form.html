@@ -1,0 +1,11 @@
+{% extends "dashboard/base.html" %}
+{% block title %}{% if object %}Editar parceiro{% else %}Cadastrar parceiro{% endif %} | Painel{% endblock %}
+{% block content %}
+<div class="dash-page-head"><div><p class="dash-eyebrow">CONTEÚDO DO SITE</p><h1>{% if object %}Editar parceiro{% else %}Cadastrar parceiro{% endif %}</h1><p>O logo dos parceiros ativos aparece na página inicial.</p></div></div>
+<form method="post" enctype="multipart/form-data" class="dash-form dash-form--page">
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+  {% for field in form %}{% include "dashboard/_form_field.html" with field=field %}{% endfor %}
+  <div class="dash-form-actions"><a class="dash-button dash-button--quiet" href="{% url 'core:manage_partners' %}">Cancelar</a><button class="dash-button dash-button--primary" type="submit">Salvar parceiro</button></div>
+</form>
+{% endblock %}

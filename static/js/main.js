@@ -32,6 +32,26 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  document.querySelectorAll("[data-tour-gallery]").forEach((gallery) => {
+    const track = gallery.querySelector("[data-gallery-track]");
+    const controls = gallery.querySelector("[data-gallery-controls]");
+    const slides = track?.querySelectorAll(".tour-gallery__slide");
+    if (!track || !controls || !slides) return;
+    controls.hidden = slides.length < 2;
+    if (slides.length < 2) return;
+
+    controls.addEventListener("click", (event) => {
+      const direction = event.target.closest("[data-gallery-next]") ? 1
+        : event.target.closest("[data-gallery-prev]") ? -1
+        : 0;
+      if (!direction) return;
+      track.scrollBy({
+        left: direction * track.clientWidth,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      });
+    });
+  });
+
   if ("IntersectionObserver" in window) {
     const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => {

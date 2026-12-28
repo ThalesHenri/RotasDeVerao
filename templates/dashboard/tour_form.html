@@ -8,6 +8,16 @@
   <section class="dash-form-section"><h2>Sobre o passeio</h2><div class="dash-form-grid">
     {% for field in form %}{% if field.name == 'name' or field.name == 'city' or field.name == 'categories' or field.name == 'modality' or field.name == 'duration' or field.name == 'tide_dependent' or field.name == 'return_time' or field.name == 'max_people' or field.name == 'short_description' or field.name == 'description' or field.name == 'highlights' or field.name == 'includes' or field.name == 'image' %}{% include "dashboard/_form_field.html" with field=field %}{% endif %}{% endfor %}
   </div></section>
+  <section class="dash-form-section"><h2>Galeria de fotos</h2><p>Adicione fotos extras para o carrossel na página do passeio. A foto de capa continua sendo a imagem principal.</p>
+    {{ photo_formset.management_form }}
+    {% if photo_formset.non_form_errors %}<div class="form-errors">{{ photo_formset.non_form_errors }}</div>{% endif %}
+    {% for photo_form in photo_formset %}
+      <div class="dash-photo-form">
+        {% if photo_form.instance.pk and photo_form.instance.image %}<img class="dash-photo-preview" src="{{ photo_form.instance.image.url }}" alt="Foto atual do passeio">{% endif %}
+        {% for field in photo_form %}{% include "dashboard/_form_field.html" with field=field %}{% endfor %}
+      </div>
+    {% endfor %}
+  </section>
   <section class="dash-form-section"><h2>Preços</h2><div class="dash-form-grid">
     {% for field in form %}{% if field.name == 'price_cash' or field.name == 'price_installments' or field.name == 'installments' or field.name == 'price_note' or field.name == 'price_on_request' %}{% include "dashboard/_form_field.html" with field=field %}{% endif %}{% endfor %}
   </div></section>

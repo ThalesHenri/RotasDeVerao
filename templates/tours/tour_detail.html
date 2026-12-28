@@ -4,13 +4,31 @@
 {% block meta_description %}{{ tour.short_description }}{% endblock %}
 {% block content %}
 <section class="detail-hero" style="--cover: {{ tour.cover_color }}">
-  {% if tour.image %}<img src="{{ tour.image.url }}" alt="{{ tour.name }}">{% endif %}
   <div class="container detail-hero__inner">
     <a href="{% url 'tours:tour_list' %}" class="link link--light">← Passeios</a>
     <h1>{{ tour.name }}</h1>
     <p>📍 {{ tour.city }} · {{ tour.get_modality_display }}</p>
   </div>
 </section>
+
+{% with photos=tour.photos.all %}
+{% if tour.image or photos %}
+<section class="section section--tight">
+  <div class="container">
+    <div class="tour-gallery" data-tour-gallery>
+      <div class="tour-gallery__track" data-gallery-track tabindex="0" aria-label="Fotos de {{ tour.name }}">
+        {% if tour.image %}<figure class="tour-gallery__slide"><img src="{{ tour.image.url }}" alt="{{ tour.name }}" fetchpriority="high"></figure>{% endif %}
+        {% for photo in photos %}<figure class="tour-gallery__slide"><img src="{{ photo.image.url }}" alt="{% if photo.caption %}{{ photo.caption }}{% else %}{{ tour.name }}{% endif %}" loading="lazy">{% if photo.caption %}<figcaption>{{ photo.caption }}</figcaption>{% endif %}</figure>{% endfor %}
+      </div>
+      <div class="tour-gallery__controls" data-gallery-controls>
+        <button type="button" data-gallery-prev aria-label="Foto anterior">←</button>
+        <button type="button" data-gallery-next aria-label="Próxima foto">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endwith %}
 
 <section class="section">
   <div class="container detail">

@@ -62,6 +62,21 @@
   </div>
 </section>
 
+{% if partners %}
+<section class="section section--tight section--alt">
+  <div class="container">
+    <h2 class="section__title">Nossos parceiros</h2>
+    <div class="partner-grid">
+      {% for partner in partners %}
+        {% if partner.website_url %}<a class="partner-mark" href="{{ partner.website_url }}" target="_blank" rel="noopener" aria-label="{{ partner.name }}">{% else %}<div class="partner-mark" aria-label="{{ partner.name }}">{% endif %}
+          <img src="{{ partner.logo.url }}" alt="{{ partner.name }}" loading="lazy">
+        {% if partner.website_url %}</a>{% else %}</div>{% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
 {# 5. Selos de confiança #}
 <section class="section section--tight">
   <div class="container grid grid--4">

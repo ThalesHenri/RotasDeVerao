@@ -27,6 +27,7 @@
       <a href="{% url 'core:manage_combos' %}" class="{% if 'combo' in request.resolver_match.url_name %}is-current{% endif %}">Pacotes</a>
       <a href="{% url 'core:manage_posts' %}" class="{% if 'post' in request.resolver_match.url_name %}is-current{% endif %}">Postagens</a>
       <a href="{% url 'core:manage_reviews' %}" class="{% if 'review' in request.resolver_match.url_name %}is-current{% endif %}">Avaliações</a>
+      <a href="{% url 'core:manage_partners' %}" class="{% if 'partner' in request.resolver_match.url_name %}is-current{% endif %}">Parceiros</a>
       <a href="{% url 'core:dashboard_whatsapp' %}" class="{% if request.resolver_match.url_name == 'dashboard_whatsapp' %}is-current{% endif %}">Configurações</a>
     </nav>
     <main class="dash-main">

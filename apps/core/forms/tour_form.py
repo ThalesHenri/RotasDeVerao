@@ -1,6 +1,7 @@
 from django import forms
+from django.forms import inlineformset_factory
 
-from apps.tours.models import Category, Tour
+from apps.tours.models import Category, Tour, TourPhoto
 
 from .slug_helpers import unique_slug
 
@@ -45,3 +46,18 @@ class TourManagementForm(forms.ModelForm):
             tour.save()
             self.save_m2m()
         return tour
+
+
+class TourPhotoManagementForm(forms.ModelForm):
+    class Meta:
+        model = TourPhoto
+        fields = ("image", "caption", "order")
+
+
+TourPhotoFormSet = inlineformset_factory(
+    Tour,
+    TourPhoto,
+    form=TourPhotoManagementForm,
+    extra=1,
+    can_delete=True,
+)

@@ -46,6 +46,11 @@ class SiteSettings(TimeStampedModel):
     google_reviews_url = models.URLField("link das avaliações no Google", max_length=500, blank=True)
     cnpj = models.CharField("CNPJ", max_length=20, blank=True, default="")
     cadastur = models.BooleanField("possui Cadastur", default=False)
+    certifications = models.TextField(
+        "certificações adicionais",
+        blank=True,
+        help_text="Uma certificação por linha. Ex.: Cadastur, ABAV.",
+    )
     payment_methods = models.CharField(
         "formas de pagamento (separadas por vírgula)",
         max_length=255,
@@ -67,4 +72,9 @@ class SiteSettings(TimeStampedModel):
     @property
     def payment_methods_list(self) -> list[str]:
         """Formas de pagamento como lista, prontas para o template."""
-        return [p.strip() for p in self.payment_methods.split(",") if p.strip()]
+        return [p.strip() for p in self.payment_methods.replace("\n", ",").split(",") if p.strip()]
+
+    @property
+    def certifications_list(self) -> list[str]:
+        """Certificações configuradas, prontas para exibição."""
+        return [item.strip() for item in self.certifications.splitlines() if item.strip()]

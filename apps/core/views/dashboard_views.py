@@ -10,12 +10,14 @@ from django.views.generic import CreateView, DeleteView, ListView, TemplateView,
 from apps.core.forms import (
     ComboDayFormSet,
     ComboManagementForm,
+    PartnerManagementForm,
     PostForm,
     ReviewManagementForm,
     TourManagementForm,
+    TourPhotoFormSet,
     WhatsAppSettingsForm,
 )
-from apps.core.models import Post, SiteSettings
+from apps.core.models import Partner, Post, SiteSettings
 from apps.reviews.models import Review
 from apps.tours.models import Combo, Tour
 
@@ -74,7 +76,7 @@ class WhatsAppSettingsView(StaffRequiredMixin, UpdateView):
         return SiteSettings.objects.get_or_create(pk=1)[0]
 
     def form_valid(self, form):
-        messages.success(self.request, "Configurações do WhatsApp salvas com sucesso.")
+        messages.success(self.request, "Configurações do site salvas com sucesso.")
         return super().form_valid(form)
 
 
@@ -90,9 +92,35 @@ class TourFormMixin:
     template_name = "dashboard/tour_form.html"
     success_url = reverse_lazy("core:manage_tours")
 
+    def get_photo_formset(self):
+        if not hasattr(self, "_photo_formset"):
+            instance = getattr(self, "object", None) or Tour()
+            if self.request.method == "POST":
+                self._photo_formset = TourPhotoFormSet(
+                    self.request.POST,
+                    self.request.FILES,
+                    instance=instance,
+                    prefix="photos",
+                )
+            else:
+                self._photo_formset = TourPhotoFormSet(instance=instance, prefix="photos")
+        return self._photo_formset
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["photo_formset"] = self.get_photo_formset()
+        return context
+
     def form_valid(self, form):
+        photo_formset = self.get_photo_formset()
+        if not photo_formset.is_valid():
+            return self.form_invalid(form)
+        with transaction.atomic():
+            self.object = form.save()
+            photo_formset.instance = self.object
+            photo_formset.save()
         messages.success(self.request, "Passeio salvo com sucesso.")
-        return super().form_valid(form)
+        return redirect(self.get_success_url())
 
 
 class TourCreateView(StaffRequiredMixin, TourFormMixin, CreateView):
@@ -199,6 +227,31 @@ class ReviewUpdateView(StaffRequiredMixin, UpdateView):
     def form_valid(self, form):
         messages.success(self.request, "Avaliação atualizada com sucesso.")
         return super().form_valid(form)
+
+
+class PartnerListView(StaffRequiredMixin, ListView):
+    model = Partner
+    template_name = "dashboard/partner_list.html"
+    context_object_name = "partners"
+
+
+class PartnerFormMixin:
+    model = Partner
+    form_class = PartnerManagementForm
+    template_name = "dashboard/partner_form.html"
+    success_url = reverse_lazy("core:manage_partners")
+
+    def form_valid(self, form):
+        messages.success(self.request, "Parceiro salvo com sucesso.")
+        return super().form_valid(form)
+
+
+class PartnerCreateView(StaffRequiredMixin, PartnerFormMixin, CreateView):
+    pass
+
+
+class PartnerUpdateView(StaffRequiredMixin, PartnerFormMixin, UpdateView):
+    pass
 
 
 class PostDeleteView(StaffRequiredMixin, DeleteView):

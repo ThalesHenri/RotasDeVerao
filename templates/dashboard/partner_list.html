@@ -1,0 +1,17 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Parceiros | Painel{% endblock %}
+{% block content %}
+<div class="dash-page-head"><div><p class="dash-eyebrow">CONTEÚDO DO SITE</p><h1>Parceiros</h1><p>Cadastre e organize os parceiros exibidos na página inicial.</p></div><a class="dash-button dash-button--primary" href="{% url 'core:create_partner' %}">+ Cadastrar parceiro</a></div>
+<div class="dash-list">
+  {% for partner in partners %}
+    <article class="dash-list-item">
+      <img class="dash-partner-mark" src="{{ partner.logo.url }}" alt="">
+      <div class="dash-list-item__main"><h2>{{ partner.name }}</h2><p>Ordem {{ partner.order }}{% if partner.website_url %} · {{ partner.website_url }}{% endif %}</p></div>
+      <span class="dash-status {% if partner.is_active %}is-active{% else %}is-inactive{% endif %}">{% if partner.is_active %}Ativo{% else %}Oculto{% endif %}</span>
+      <a class="dash-button dash-button--quiet" href="{% url 'core:edit_partner' partner.pk %}">Editar</a>
+    </article>
+  {% empty %}
+    <div class="dash-empty"><h2>Nenhum parceiro cadastrado</h2><p>Cadastre o primeiro parceiro para exibi-lo na página inicial.</p><a class="dash-button dash-button--primary" href="{% url 'core:create_partner' %}">Cadastrar parceiro</a></div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -41,6 +41,7 @@
 .dash-list-item__main { min-width: 0; flex: 1; }
 .dash-list-item h2 { margin: 0; font-size: 1rem; }
 .dash-list-item p { margin: .25rem 0 0; color: var(--dash-muted); font-size: .88rem; }
+.dash-partner-mark { flex: 0 0 64px; width: 64px; height: 48px; object-fit: contain; background: #f7f6f2; border-radius: 4px; }
 .dash-status { flex: 0 0 auto; padding: .3rem .6rem; border-radius: 4px; font-size: .76rem; font-weight: 700; }
 .dash-status.is-active { background: color-mix(in srgb, var(--primary) 55%, white); color: var(--ink); }
 .dash-status.is-inactive { background: #f0efed; color: #65625e; }
@@ -70,6 +71,8 @@
 .dash-section-heading p { max-width: 65ch; margin: 0; color: var(--dash-muted); font-size: .9rem; }
 .combo-days { display: grid; gap: .8rem; }
 .combo-day-row { padding: 1rem; display: grid; grid-template-columns: minmax(90px, .4fr) minmax(180px, 1fr) minmax(180px, 1fr); gap: .8rem; align-items: start; background: color-mix(in srgb, var(--primary) 14%, white); border: 1px solid var(--dash-line); border-radius: 6px; }
+.dash-photo-form { padding: 1rem 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .8rem 1rem; border-bottom: 1px solid var(--dash-line); }
+.dash-photo-preview { grid-column: 1 / -1; width: min(320px, 100%); height: 180px; object-fit: contain; background: #f7f6f2; border-radius: 5px; }
 .dash-delete-check { grid-column: 1 / -1; color: var(--secondary); font-size: .85rem; }
 .dash-delete-check input { width: auto; }
 .dash-messages p { margin: 0 0 1rem; padding: .75rem 1rem; background: color-mix(in srgb, var(--primary) 45%, white); border-left: 4px solid var(--primary-dark); color: var(--ink); border-radius: 4px; }
@@ -113,6 +116,8 @@
   .dash-list-item .dash-button { flex: 1 1 auto; }
   .dash-form--page { padding: 1rem; }
   .dash-form-grid, .combo-day-row { grid-template-columns: 1fr; }
+  .dash-photo-form { grid-template-columns: 1fr; }
+  .dash-photo-preview { grid-column: auto; }
   .dash-field ul { grid-template-columns: 1fr; }
   .dash-section-heading { flex-direction: column; }
   .dash-form-actions { flex-direction: column-reverse; }
