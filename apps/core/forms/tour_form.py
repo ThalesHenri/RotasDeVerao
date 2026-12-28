@@ -58,6 +58,8 @@ TourPhotoFormSet = inlineformset_factory(
     Tour,
     TourPhoto,
     form=TourPhotoManagementForm,
-    extra=1,
+    extra=2,
+    max_num=12,
+    validate_max=True,
     can_delete=True,
 )

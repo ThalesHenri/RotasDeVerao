@@ -32,6 +32,46 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  document.querySelectorAll("[data-hero-carousel]").forEach((hero) => {
+    const images = [...hero.querySelectorAll(".hero__image")];
+    const dotsContainer = hero.querySelector("[data-hero-dots]");
+    const prev = hero.querySelector("[data-hero-prev]");
+    const next = hero.querySelector("[data-hero-next]");
+    if (!images.length) return;
+
+    let current = 0;
+    let timer;
+    const dots = images.map((_, index) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "hero__dot";
+      dot.setAttribute("aria-label", `Mostrar imagem ${index + 1}`);
+      dot.addEventListener("click", () => show(index));
+      dotsContainer?.appendChild(dot);
+      return dot;
+    });
+
+    const show = (index) => {
+      current = (index + images.length) % images.length;
+      images.forEach((image, imageIndex) => image.classList.toggle("is-active", imageIndex === current));
+      dots.forEach((dot, dotIndex) => dot.classList.toggle("is-active", dotIndex === current));
+    };
+
+    const stop = () => window.clearInterval(timer);
+    const start = () => {
+      stop();
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || images.length < 2) return;
+      timer = window.setInterval(() => show(current + 1), 6000);
+    };
+
+    prev?.addEventListener("click", () => { show(current - 1); start(); });
+    next?.addEventListener("click", () => { show(current + 1); start(); });
+    hero.addEventListener("mouseenter", stop);
+    hero.addEventListener("mouseleave", start);
+    show(0);
+    start();
+  });
+
   document.querySelectorAll("[data-tour-gallery]").forEach((gallery) => {
     const track = gallery.querySelector("[data-gallery-track]");
     const controls = gallery.querySelector("[data-gallery-controls]");
@@ -45,10 +85,18 @@ document.addEventListener("DOMContentLoaded", () => {
         : event.target.closest("[data-gallery-prev]") ? -1
         : 0;
       if (!direction) return;
-      track.scrollBy({
-        left: direction * track.clientWidth,
+      const target = Math.max(0, Math.min(track.scrollWidth - track.clientWidth, track.scrollLeft + direction * track.clientWidth));
+      track.scrollTo({
+        left: target,
         behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
       });
+    });
+
+    track.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      const direction = event.key === "ArrowRight" ? 1 : -1;
+      track.scrollBy({ left: direction * track.clientWidth, behavior: "smooth" });
     });
   });
 

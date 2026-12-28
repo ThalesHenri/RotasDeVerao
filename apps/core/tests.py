@@ -71,6 +71,11 @@ class DashboardTests(TestCase):
         self.assertEqual(response.status_code, 200)
 
         response = self.client.post(settings_url, {
+            "tagline": "Jampa te espera",
+            "banner_text": "BORA PRA JAMPA!",
+            "about_title": "Nossa história",
+            "about_subtitle": "A Paraíba é nosso destino.",
+            "about_text": "Somos uma agência local especializada em experiências pela Paraíba.",
             "whatsapp_number": "5583996465297",
             "whatsapp_display": "(83) 99646-5297",
             "whatsapp_default_message": "Olá! Quero reservar um passeio pela Paraíba.",
@@ -81,6 +86,14 @@ class DashboardTests(TestCase):
         self.assertRedirects(response, settings_url)
 
         settings = SiteSettings.objects.get(pk=1)
+        self.assertEqual(settings.tagline, "Jampa te espera")
+        self.assertEqual(settings.banner_text, "BORA PRA JAMPA!")
+        self.assertEqual(settings.about_title, "Nossa história")
+        self.assertEqual(settings.about_text, "Somos uma agência local especializada em experiências pela Paraíba.")
+        self.assertContains(self.client.get(reverse("core:home")), "BORA PRA JAMPA!")
+        about_response = self.client.get(reverse("core:about"))
+        self.assertContains(about_response, "Nossa história")
+        self.assertContains(about_response, "Somos uma agência local especializada em experiências pela Paraíba.")
         self.assertEqual(settings.whatsapp_default_message, "Olá! Quero reservar um passeio pela Paraíba.")
         self.assertEqual(settings.instagram_handle, "rotasdeverao")
         self.assertEqual(settings.certifications_list, ["ABAV", "Cadastur"])
@@ -107,6 +120,12 @@ class DashboardTests(TestCase):
         tour = Tour.objects.get(slug="piscinas-do-seixas")
         self.assertEqual(tour.price_cash, Decimal("125.00"))
         self.assertTrue(tour.is_active)
+
+    def test_public_home_has_hero_carousel_and_extra_gallery_controls(self):
+        response = self.client.get(reverse("core:home"))
+        self.assertContains(response, 'data-hero-carousel')
+        self.assertContains(response, 'HeroImg1.jpeg')
+        self.assertContains(response, 'HeroImg4.jpeg')
 
     def test_staff_can_upload_extra_tour_photos(self):
         self.client.force_login(self.staff)

@@ -5,13 +5,16 @@
   <div>
     <p class="dash-eyebrow">CONFIGURAÇÕES DO SITE</p>
     <h1>Configurações do site</h1>
-    <p>Atualize contato, Instagram, certificações e formas de pagamento exibidas no site.</p>
+    <p>Atualize textos institucionais, contato, Instagram, certificações e formas de pagamento exibidas no site.</p>
   </div>
 </div>
 
 <form method="post" class="dash-form dash-form--page">
   {% csrf_token %}
   {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+  <section class="dash-form-section"><h2>Textos do site</h2><div class="dash-form-grid">
+    {% for field in form %}{% if field.name == 'tagline' or field.name == 'banner_text' or field.name == 'about_title' or field.name == 'about_subtitle' or field.name == 'about_text' %}{% include "dashboard/_form_field.html" with field=field %}{% endif %}{% endfor %}
+  </div></section>
   <section class="dash-form-section"><h2>Contato e redes sociais</h2><div class="dash-form-grid">
     {% for field in form %}{% if field.name == 'whatsapp_number' or field.name == 'whatsapp_display' or field.name == 'whatsapp_default_message' or field.name == 'instagram_handle' %}{% include "dashboard/_form_field.html" with field=field %}{% endif %}{% endfor %}
   </div></section>

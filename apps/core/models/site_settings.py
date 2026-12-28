@@ -12,6 +12,14 @@ from .base import TimeStampedModel
 class SiteSettings(TimeStampedModel):
     company_name = models.CharField("nome da empresa", max_length=120, default="Rotas de Verão")
     tagline = models.CharField("slogan do topo", max_length=160, default="Jampa te espera: bora conhecer?")
+    banner_text = models.CharField("frase do banner final", max_length=160, default="BORA PRA JAMPA?")
+    about_title = models.CharField("título da página Quem Somos", max_length=160, default="Quem somos")
+    about_subtitle = models.CharField("subtítulo da página Quem Somos", max_length=255, default="Gente da terra mostrando a Paraíba que a gente ama.")
+    about_text = models.TextField(
+        "texto da página Quem Somos",
+        blank=True,
+        default="A Rotas de Verão é uma agência de receptivo em João Pessoa. Organizamos passeios compartilhados, combos de vários dias e experiências privativas pelo litoral norte e sul da Paraíba.",
+    )
     whatsapp_number = models.CharField(
         "WhatsApp (só dígitos, com DDI)",
         max_length=20,

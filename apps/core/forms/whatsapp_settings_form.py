@@ -19,6 +19,11 @@ class WhatsAppSettingsForm(forms.ModelForm):
     class Meta:
         model = SiteSettings
         fields = (
+            "tagline",
+            "banner_text",
+            "about_title",
+            "about_subtitle",
+            "about_text",
             "whatsapp_number",
             "whatsapp_display",
             "whatsapp_default_message",
@@ -28,6 +33,11 @@ class WhatsAppSettingsForm(forms.ModelForm):
             "payment_methods",
         )
         widgets = {
+            "tagline": forms.TextInput(attrs={"placeholder": "Jampa te espera: bora conhecer?"}),
+            "banner_text": forms.TextInput(attrs={"placeholder": "BORA PRA JAMPA?"}),
+            "about_title": forms.TextInput(attrs={"placeholder": "Quem somos"}),
+            "about_subtitle": forms.TextInput(attrs={"placeholder": "Gente da terra mostrando a Paraíba que a gente ama."}),
+            "about_text": forms.Textarea(attrs={"rows": 8, "placeholder": "Conte a história da sua empresa."}),
             "whatsapp_number": forms.TextInput(attrs={"placeholder": "5583996465297"}),
             "whatsapp_display": forms.TextInput(attrs={"placeholder": "(83) 99646-5297"}),
             "whatsapp_default_message": forms.Textarea(attrs={
