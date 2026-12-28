@@ -52,3 +52,4 @@ Os formulários salvam o lead no banco e redirecionam para o WhatsApp com a mens
 - **Preços e roteiros** do seed vieram do site de referência. Ajuste para os seus no painel em `/painel/`.
 - Os textos de privacidade e termos são só uma base.
 - Produção: `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=0`, `DJANGO_ALLOWED_HOSTS`, Postgres e `collectstatic`.
+- **Fotos enviadas pelo painel**: `collectstatic` não copia uploads. No cPanel/Apache, crie a pasta `media` dentro do document root do domínio (normalmente `public_html/media`) e configure `DJANGO_MEDIA_ROOT` no Setup Python App com o caminho absoluto dessa pasta. O Apache então entrega `/media/...` diretamente; não habilite o servidor de arquivos do Django em produção. Copie os uploads existentes preservando as subpastas, como `tours/` e `posts/`.
