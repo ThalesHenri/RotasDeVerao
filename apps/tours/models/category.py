@@ -1,4 +1,6 @@
 """Entidade Category: agrupa passeios (tradicional, náutico, aventura...)."""
+from urllib.parse import urlencode
+
 from django.db import models
 from django.urls import reverse
 
@@ -22,4 +24,4 @@ class Category(TimeStampedModel):
         return self.name
 
     def get_absolute_url(self) -> str:
-        return reverse("tours:category_detail", kwargs={"slug": self.slug})
+        return f"{reverse('tours:tour_list')}?{urlencode({'categoria': self.slug})}"

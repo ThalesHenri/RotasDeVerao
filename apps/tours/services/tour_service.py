@@ -32,7 +32,7 @@ class TourService:
     def search(self, term: str):
         return self.repository.search(term)
 
-    def filter_catalog(self, *, query: str = "", city: str = "", modality: str = ""):
+    def filter_catalog(self, *, query: str = "", city: str = "", modality: str = "", category: str = ""):
         """
         Aplica os filtros da página /passeios/. Cada filtro é opcional e
         valores inválidos de modalidade são ignorados (não quebram a página).
@@ -42,6 +42,8 @@ class TourService:
             tours = tours.filter(city__iexact=city)
         if modality in Tour.Modality.values:
             tours = tours.filter(modality=modality)
+        if category:
+            tours = tours.filter(categories__slug=category)
         return tours
 
     def list_cities(self) -> list[str]:

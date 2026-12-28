@@ -51,7 +51,7 @@
       <img class="split__image" src="{% static 'images/HeroImg3.jpeg' %}" alt="Falésias e praia no litoral da Paraíba" loading="lazy">
       <h2>Um dia de aventura</h2>
       <p>Buggy, quadriciclo e 4x4 pelas trilhas e praias do Litoral Sul.</p>
-      <a href="{% url 'tours:category_detail' 'aventura' %}" class="btn btn--light">Escolha sua aventura</a>
+      <a href="{% url 'tours:tour_list' %}?categoria=aventura" class="btn btn--light">Escolha sua aventura</a>
     </div>
     <div class="split split--slow">
       <img class="split__image" src="{% static 'images/HeroImg4.jpeg' %}" alt="Faixa de areia entre o rio e o mar no litoral paraibano" loading="lazy">
@@ -143,7 +143,7 @@
     <h2 class="section__title">O que você quer viver?</h2>
     <div class="grid grid--3">
       {% for label, slug, icon in interests %}
-        <a href="{% url 'tours:category_detail' slug %}" class="interest"><span>{{ icon }}</span>{{ label }}</a>
+        <a href="{% url 'tours:tour_list' %}?categoria={{ slug }}" class="interest"><span>{{ icon }}</span>{{ label }}</a>
       {% endfor %}
     </div>
   </div>

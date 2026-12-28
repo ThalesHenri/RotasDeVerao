@@ -17,13 +17,33 @@ class TourListView(TemplateView):
             "query": self.request.GET.get("q", "").strip(),
             "city": self.request.GET.get("cidade", "").strip(),
             "modality": self.request.GET.get("modalidade", "").strip(),
+            "category": self.request.GET.get("categoria", "").strip(),
         }
+        categories = CategoryService().list_active()
+        selected_category = next((category for category in categories if category.slug == filters["category"]), None)
+        tours = service.filter_catalog(
+            query=filters["query"],
+            city=filters["city"],
+            modality=filters["modality"],
+            category=filters["category"],
+        )
+        category_fallback = bool(filters["category"] and not tours.exists())
+        if category_fallback:
+            tours = service.filter_catalog(
+                query=filters["query"],
+                city=filters["city"],
+                modality=filters["modality"],
+            )
+            selected_category = None
+            filters["category"] = ""
         context.update(
-            tours=service.filter_catalog(**filters),
+            tours=tours,
             filters=filters,
             cities=service.list_cities(),
             modalities=Tour.Modality.choices,
-            categories=CategoryService().list_active(),
+            categories=categories,
+            selected_category=selected_category,
+            category_fallback=category_fallback,
         )
         return context
 
